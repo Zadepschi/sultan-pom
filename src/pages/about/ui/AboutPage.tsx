@@ -1,3 +1,63 @@
+
+import { useOutletContext } from 'react-router-dom';
+import type { LayoutContext } from '../../../app/router/AppLayout';
+
+import styles from './AboutPage.module.scss';
+
+// ========================================
+// COMING SOON PAGE
+// ========================================
+
+export const AboutPage = () => {
+  const { locale } = useOutletContext<LayoutContext>();
+
+  const translations = {
+    tr: {
+      eyebrow: 'ANTALYA · SULTAN POM DÜNYASI',
+      title: 'Çok Yakında',
+      description: 'Yeni sayfamız üzerinde çalışıyoruz. Çok yakında sizlerle olacağız.',
+      signature: 'Born to Be Royal',
+    },
+    ru: {
+      eyebrow: 'АНТАЛИЯ · МИР SULTAN POM',
+      title: 'Скоро открытие',
+      description: 'Мы работаем над обновлением этой страницы. Совсем скоро она будет готова.',
+      signature: 'Born to Be Royal',
+    },
+  };
+
+  const t = translations[locale];
+
+  return (
+    <main className={styles.comingSoon}>
+      <div className={styles.comingSoonContent}>
+        <span className={styles.eyebrow}>
+          {t.eyebrow}
+        </span>
+
+        <span className={styles.brand}>
+          SULTAN POM
+        </span>
+
+        <span className={styles.decorativeLine} />
+
+        <h1>{t.title}</h1>
+
+        <p>{t.description}</p>
+
+        <span className={styles.signature}>
+          {t.signature}
+        </span>
+      </div>
+    </main>
+  );
+};
+
+/*
+==================================================
+СТАРАЯ ВЕРСИЯ ABOUT PAGE — СОХРАНЕНА
+==================================================
+
 import { Link, useOutletContext } from 'react-router-dom';
 
 import type { LayoutContext } from '../../../app/router/AppLayout';
@@ -112,213 +172,111 @@ export const AboutPage = () => {
 
   return (
     <div className={styles.about}>
-      {/* HERO */}
       <section className={styles.hero}>
         <div className={styles.heroImage}>
-          <img
-            src="/images/hero/pomeranian-hero.png"
-            alt="Pomeranian — SULTAN POM"
-          />
+          <img src="/images/hero/pomeranian-hero.png" alt="Pomeranian — SULTAN POM" />
         </div>
-
         <div className={styles.heroContent}>
-          <span className={styles.eyebrow}>
-            {t.heroEyebrow}
-          </span>
-
-          <span className={styles.heroAccent}>
-            SULTAN POM
-          </span>
-
+          <span className={styles.eyebrow}>{t.heroEyebrow}</span>
+          <span className={styles.heroAccent}>SULTAN POM</span>
           <h1>{t.heroTitle}</h1>
-
           <p>{t.heroIntro}</p>
-
-          <span className={styles.heroSignature}>
-            {t.signature}
-          </span>
+          <span className={styles.heroSignature}>{t.signature}</span>
         </div>
       </section>
 
-      {/* STORY */}
       <section className={styles.story} id="story">
         <div className={styles.storyImage}>
-          <img
-            src="/images/home/about-pomeranian.png"
-            alt="Pomeranian — SULTAN POM hikâyesi"
-            loading="lazy"
-          />
+          <img src="/images/home/about-pomeranian.png" alt="Pomeranian — SULTAN POM hikâyesi" loading="lazy" />
         </div>
-
         <div className={styles.storyContent}>
-          <span className={styles.eyebrow}>
-            {t.storyLabel}
-          </span>
-
+          <span className={styles.eyebrow}>{t.storyLabel}</span>
           <h2>{t.storyTitle}</h2>
-
           <span className={styles.divider} />
-
           <p>{t.storyText}</p>
         </div>
       </section>
 
-      {/* PHILOSOPHY */}
       <section className={styles.philosophy} id="philosophy">
         <div className={styles.philosophyImage}>
-          <img
-            src="/images/dogs/dog-2.png"
-            alt="SULTAN POM — bakım ve sevgi"
-            loading="lazy"
-          />
+          <img src="/images/dogs/dog-2.png" alt="SULTAN POM — bakım ve sevgi" loading="lazy" />
         </div>
-
         <div className={styles.sectionHeading}>
-          <span className={styles.eyebrow}>
-            {t.philosophyLabel}
-          </span>
-
+          <span className={styles.eyebrow}>{t.philosophyLabel}</span>
           <h2>{t.philosophyTitle}</h2>
-
           <span className={styles.divider} />
-
           <p>{t.philosophyText}</p>
         </div>
       </section>
 
-      {/* FACILITIES */}
       <section className={styles.facilities} id="facilities">
         <div className={styles.facilitiesContent}>
-          <span className={styles.eyebrow}>
-            {t.facilitiesLabel}
-          </span>
-
+          <span className={styles.eyebrow}>{t.facilitiesLabel}</span>
           <h2>{t.facilitiesTitle}</h2>
-
           <p>{t.facilitiesText}</p>
         </div>
-
         <div className={styles.facilitiesImage}>
-          <img
-            src="/images/dogs/dog-3.png"
-            alt="SULTAN POM köpekleri"
-            loading="lazy"
-          />
+          <img src="/images/dogs/dog-3.png" alt="SULTAN POM köpekleri" loading="lazy" />
         </div>
       </section>
 
-      {/* PUPPY CARE */}
       <section className={styles.puppies} id="puppies">
         <div className={styles.puppiesImage}>
-          <img
-            src="/images/home/puppies.png"
-            alt="SULTAN POM yavruları"
-            loading="lazy"
-          />
+          <img src="/images/home/puppies.png" alt="SULTAN POM yavruları" loading="lazy" />
         </div>
-
         <div className={styles.puppiesContent}>
-          <span className={styles.eyebrow}>
-            {t.puppiesLabel}
-          </span>
-
+          <span className={styles.eyebrow}>{t.puppiesLabel}</span>
           <h2>{t.puppiesTitle}</h2>
-
           <span className={styles.divider} />
-
           <p>{t.puppiesText}</p>
-
-          <p className={styles.puppiesNote}>
-            {t.puppiesNote}
-          </p>
+          <p className={styles.puppiesNote}>{t.puppiesNote}</p>
         </div>
       </section>
 
-      {/* GROOMING */}
       <section className={styles.grooming} id="grooming">
         <div className={styles.groomingContent}>
-          <span className={styles.eyebrow}>
-            {t.groomingLabel}
-          </span>
-
+          <span className={styles.eyebrow}>{t.groomingLabel}</span>
           <h2>{t.groomingTitle}</h2>
-
           <p>{t.groomingText}</p>
-
-          <Link to="/grooming" className={styles.button}>
-            {t.groomingButton}
-          </Link>
+          <Link to="/grooming" className={styles.button}>{t.groomingButton}</Link>
         </div>
-
         <div className={styles.groomingImage}>
-          <img
-            src="/images/home/grooming.png"
-            alt="Pomeranian profesyonel grooming"
-            loading="lazy"
-          />
+          <img src="/images/home/grooming.png" alt="Pomeranian profesyonel grooming" loading="lazy" />
         </div>
       </section>
 
-      {/* DOGS */}
       <section className={styles.dogs} id="dogs">
         <div className={styles.dogsImage}>
-          <img
-            src="/images/dogs/dog-1.png"
-            alt="SULTAN POM köpekleri"
-            loading="lazy"
-          />
+          <img src="/images/dogs/dog-1.png" alt="SULTAN POM köpekleri" loading="lazy" />
         </div>
-
         <div className={styles.dogsContent}>
-          <span className={styles.eyebrow}>
-            {t.dogsLabel}
-          </span>
-
+          <span className={styles.eyebrow}>{t.dogsLabel}</span>
           <h2>{t.dogsTitle}</h2>
-
           <p>{t.dogsText}</p>
-
-          <Link to="/dogs" className={styles.button}>
-            {t.dogsButton}
-          </Link>
+          <Link to="/dogs" className={styles.button}>{t.dogsButton}</Link>
         </div>
       </section>
 
-      {/* AWARDS */}
       <section className={styles.awards} id="awards">
         <div className={styles.awardsContent}>
-          <span className={styles.eyebrow}>
-            {t.awardsLabel}
-          </span>
-
+          <span className={styles.eyebrow}>{t.awardsLabel}</span>
           <h2>{t.awardsTitle}</h2>
-
           <p>{t.awardsText}</p>
-
-          <Link to="/awards" className={styles.button}>
-            {t.awardsButton}
-          </Link>
+          <Link to="/awards" className={styles.button}>{t.awardsButton}</Link>
         </div>
-
         <div className={styles.awardsImage}>
-          <img
-            src="/images/dogs/dog-3.png"
-            alt="SULTAN POM"
-            loading="lazy"
-          />
+          <img src="/images/dogs/dog-3.png" alt="SULTAN POM" loading="lazy" />
         </div>
       </section>
 
-      {/* CLOSING */}
       <section className={styles.closing}>
         <span>{t.signature}</span>
-
         <div className={styles.divider} />
-
         <p>{t.closingText}</p>
-
         <strong>SULTAN POM</strong>
       </section>
     </div>
   );
 };
+
+*/

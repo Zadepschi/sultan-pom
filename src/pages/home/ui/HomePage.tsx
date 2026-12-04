@@ -93,7 +93,8 @@ export const HomePage = () => {
 
   return (
     <div className={styles.home}>
-      {/* HERO */}
+      {/* ==================== HERO ==================== */}
+
       <section className={styles.hero}>
         <div className={styles.heroContent}>
           <span className={styles.eyebrow}>{t.eyebrow}</span>
@@ -135,7 +136,8 @@ export const HomePage = () => {
         </div>
       </section>
 
-      {/* ABOUT */}
+      {/* ==================== ABOUT ====================
+
       <section className={styles.about} id="about">
         <div className={styles.sectionImage}>
           <img
@@ -158,7 +160,10 @@ export const HomePage = () => {
         </div>
       </section>
 
-      {/* DOGS */}
+      ==================== END ABOUT ==================== */}
+
+      {/* ==================== DOGS ====================
+
       <section className={styles.dogs} id="dogs">
         <div className={styles.sectionHeading}>
           <span className={styles.eyebrow}>{t.dogsEyebrow}</span>
@@ -195,7 +200,10 @@ export const HomePage = () => {
         </div>
       </section>
 
-      {/* PUPPIES */}
+      ==================== END DOGS ==================== */}
+
+      {/* ==================== PUPPIES ====================
+
       <section className={styles.puppies} id="puppies">
         <div className={styles.puppiesContent}>
           <span className={styles.eyebrow}>{t.puppiesEyebrow}</span>
@@ -223,7 +231,10 @@ export const HomePage = () => {
         </div>
       </section>
 
-      {/* GROOMING */}
+      ==================== END PUPPIES ==================== */}
+
+      {/* ==================== GROOMING ====================
+
       <section className={styles.grooming} id="grooming">
         <div className={styles.groomingImage}>
           <img
@@ -251,7 +262,10 @@ export const HomePage = () => {
         </div>
       </section>
 
-      {/* CONTACT */}
+      ==================== END GROOMING ==================== */}
+
+      {/* ==================== CONTACT ====================
+
       <section className={styles.contact} id="contact">
         <span className={styles.eyebrow}>{t.contactEyebrow}</span>
 
@@ -268,6 +282,8 @@ export const HomePage = () => {
           {t.contactButton}
         </a>
       </section>
+
+      ==================== END CONTACT ==================== */}
     </div>
   );
 };
