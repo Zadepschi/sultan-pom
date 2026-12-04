@@ -2,6 +2,7 @@
 import { useTranslation } from 'react-i18next';
 import {
   Award,
+  ArrowUpRight,
   Bath,
   Droplets,
   PawPrint,
@@ -87,9 +88,12 @@ export const GroomingPage = () => {
             className={styles.primaryButton}
           >
             {t('grooming.book')}
-            <span className={styles.buttonArrow} aria-hidden="true">
-  ↗
-</span>
+            <ArrowUpRight
+              className={styles.buttonArrow}
+              size={18}
+              strokeWidth={1.8}
+              aria-hidden="true"
+            />
           </a>
         </div>
       </section>
@@ -178,7 +182,12 @@ export const GroomingPage = () => {
             className={styles.primaryButton}
           >
             {t('grooming.book')}
-            <span className={styles.buttonArrow} aria-hidden="true">↗</span>
+            <ArrowUpRight
+              className={styles.buttonArrow}
+              size={18}
+              strokeWidth={1.8}
+              aria-hidden="true"
+            />
           </a>
         </div>
       </section>

@@ -99,10 +99,6 @@
     color $transition-base,
     border-color $transition-base;
 
-  span {
-    font-size: 1rem;
-  }
-
   &:hover {
     border-color: $color-mocha;
     background: $color-mocha;
@@ -116,22 +112,13 @@
 
 
 .buttonArrow {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: auto;
-  height: auto;
-  padding: 0;
-  border: 0;
-  background: transparent !important;
-  color: inherit !important;
-  font-size: 1.1rem;
-  line-height: 1;
+  display: block;
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  color: inherit;
+  background: transparent;
   transition: transform $transition-base;
-
-  &:hover {
-    background: transparent !important;
-  }
 }
 
 .primaryButton:hover .buttonArrow {
@@ -656,56 +643,5 @@
   .showContent {
     margin-top: 25px;
     padding-top: 22px;
-  }
-}
-
-
-/* FIX: BUTTON ARROW */
-
-.primaryButton {
-  span.buttonArrow {
-    display: inline-flex !important;
-    align-items: center;
-    justify-content: center;
-
-    width: auto !important;
-    min-width: 0 !important;
-    height: auto !important;
-
-    margin: 0 !important;
-    padding: 0 !important;
-
-    border: none !important;
-    border-radius: 0 !important;
-
-    background: none !important;
-    background-color: transparent !important;
-
-    color: inherit !important;
-
-    box-shadow: none !important;
-    outline: none;
-
-    font-size: 1.1rem;
-    line-height: 1;
-
-    -webkit-appearance: none;
-    appearance: none;
-  }
-}
-
-.primaryButton:hover span.buttonArrow,
-.primaryButton:focus span.buttonArrow,
-.primaryButton:active span.buttonArrow {
-  background: none !important;
-  background-color: transparent !important;
-  color: inherit !important;
-}
-
-@media (max-width: 768px) {
-  .primaryButton span.buttonArrow {
-    background: transparent !important;
-    background-color: transparent !important;
-    color: inherit !important;
   }
 }
