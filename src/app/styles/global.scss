@@ -1,0 +1,255 @@
+
+@use './variables' as *;
+@use './mixins' as *;
+
+// ========================================
+// RESET
+// ========================================
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+
+body {
+  min-width: 320px;
+  background-color: $color-ivory;
+  color: $color-text;
+  font-family: $font-body;
+  font-size: $font-size-base;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+::selection {
+  background: $color-burgundy;
+  color: $color-white;
+}
+
+// ========================================
+// TYPOGRAPHY
+// ========================================
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: $font-heading;
+  font-weight: $font-medium;
+  line-height: 1.15;
+  color: $color-espresso;
+}
+
+h1 {
+  @include fluid-type(2.8rem, 5.5rem);
+}
+
+h2 {
+  @include fluid-type(2.2rem, 3.5rem);
+}
+
+h3 {
+  @include fluid-type(1.6rem, 2.3rem);
+}
+
+p {
+  color: $color-text-muted;
+}
+
+// ========================================
+// CONTAINER
+// ========================================
+
+.container {
+  @include container;
+}
+
+// ========================================
+// BUTTONS
+// ========================================
+
+.button {
+  @include button-base;
+
+  // Primary — Royal Burgundy
+  &--primary {
+    @include button-variant(
+      $color-burgundy,
+      $color-white,
+      $color-burgundy,
+      $color-espresso,
+      $color-white
+    );
+  }
+
+  // Secondary — Champagne Beige
+  &--secondary {
+    @include button-variant(
+      $color-champagne,
+      $color-espresso,
+      $color-champagne,
+      $color-mocha,
+      $color-white
+    );
+  }
+
+  // Outline — Elegant minimalism
+  &--outline {
+    @include button-variant(
+      transparent,
+      $color-burgundy,
+      $color-burgundy,
+      $color-burgundy,
+      $color-white
+    );
+  }
+
+  // Gold — Premium accent
+  &--gold {
+    @include button-variant(
+      $color-gold,
+      $color-espresso,
+      $color-gold,
+      $color-burgundy,
+      $color-white
+    );
+  }
+
+  // Light — For dark backgrounds
+  &--light {
+    @include button-variant(
+      $color-ivory,
+      $color-espresso,
+      $color-ivory,
+      $color-champagne,
+      $color-espresso
+    );
+  }
+
+  // Full width
+  &--full {
+    width: 100%;
+  }
+
+  // Small size
+  &--small {
+    min-height: 42px;
+    padding: 0.65rem 1.25rem;
+    font-size: $font-size-xs;
+  }
+
+  // Large size
+  &--large {
+    min-height: 60px;
+    padding: 1rem 2.5rem;
+  }
+}
+
+// ========================================
+// LINKS
+// ========================================
+
+.link-elegant {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+
+  color: $color-burgundy;
+  font-size: $font-size-sm;
+  font-weight: $font-semibold;
+
+  transition: color $transition-base;
+
+  &:hover {
+    color: $color-mocha;
+  }
+}
+
+// ========================================
+// SECTION UTILITIES
+// ========================================
+
+.section {
+  padding-block: $spacing-3xl;
+
+  @include tablet {
+    padding-block: $spacing-2xl;
+  }
+
+  @include mobile {
+    padding-block: $spacing-xl;
+  }
+
+  &--light {
+    background: $color-ivory;
+  }
+
+  &--beige {
+    background: $color-champagne;
+  }
+
+  &--white {
+    background: $color-white;
+  }
+
+  &--dark {
+    background: $color-espresso;
+    color: $color-white;
+  }
+}
+
+// ========================================
+// ACCESSIBILITY
+// ========================================
+
+:focus-visible {
+  outline: 2px solid $color-gold;
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

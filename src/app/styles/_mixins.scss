@@ -1,0 +1,197 @@
+
+@use './variables' as *;
+
+// ========================================
+// RESPONSIVE
+// ========================================
+
+@mixin mobile {
+  @media (max-width: $breakpoint-mobile) {
+    @content;
+  }
+}
+
+@mixin tablet {
+  @media (max-width: $breakpoint-tablet) {
+    @content;
+  }
+}
+
+@mixin desktop {
+  @media (max-width: $breakpoint-desktop) {
+    @content;
+  }
+}
+
+// ========================================
+// LAYOUT
+// ========================================
+
+@mixin container {
+  width: min(
+    calc(100% - 2 * $container-padding),
+    $container-width
+  );
+  margin-inline: auto;
+
+  @include mobile {
+    width: calc(100% - 2rem);
+  }
+}
+
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+// ========================================
+// TYPOGRAPHY
+// ========================================
+
+@mixin heading($size: $font-size-3xl) {
+  font-family: $font-heading;
+  font-size: $size;
+  font-weight: $font-medium;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: $color-espresso;
+}
+
+@mixin body-text {
+  font-family: $font-body;
+  font-size: $font-size-base;
+  font-weight: $font-regular;
+  line-height: 1.7;
+  color: $color-text;
+}
+
+@mixin fluid-type($min, $max) {
+  font-size: clamp($min, 4vw, $max);
+}
+
+// ========================================
+// BUTTON BASE
+// ========================================
+
+@mixin button-base {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+
+  min-height: 52px;
+  padding: 0.9rem 2rem;
+
+  border: 1px solid transparent;
+  border-radius: $radius-sm;
+
+  font-family: $font-body;
+  font-size: $font-size-sm;
+  font-weight: $font-semibold;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  text-align: center;
+
+  cursor: pointer;
+  transition:
+    color $transition-base,
+    background-color $transition-base,
+    border-color $transition-base,
+    box-shadow $transition-base,
+    transform $transition-base;
+
+  &:focus-visible {
+    outline: 2px solid $color-gold;
+    outline-offset: 4px;
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+  }
+
+  @include mobile {
+    min-height: 48px;
+    padding: 0.8rem 1.4rem;
+  }
+}
+
+// ========================================
+// BUTTON VARIANTS
+// ========================================
+
+@mixin button-variant(
+  $background,
+  $text,
+  $border,
+  $hover-background,
+  $hover-text,
+  $hover-border: $hover-background
+) {
+  background-color: $background;
+  color: $text;
+  border-color: $border;
+
+  &:hover:not(:disabled) {
+    background-color: $hover-background;
+    color: $hover-text;
+    border-color: $hover-border;
+    transform: translateY(-2px);
+    box-shadow: $shadow-soft;
+  }
+}
+
+// ========================================
+// SURFACES & EFFECTS
+// ========================================
+
+@mixin luxury-card {
+  background: $color-white;
+  border: 1px solid $color-border;
+  border-radius: $radius-lg;
+  box-shadow: $shadow-soft;
+  transition:
+    transform $transition-base,
+    box-shadow $transition-base;
+
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow: $shadow-hover;
+  }
+}
+
+@mixin image-hover {
+  overflow: hidden;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform $transition-slow;
+  }
+
+  &:hover img {
+    transform: scale(1.04);
+  }
+}
+
+@mixin gold-divider {
+  width: 60px;
+  height: 1px;
+  background: $color-gold;
+}
+
+@mixin focus-ring {
+  &:focus-visible {
+    outline: 2px solid $color-gold;
+    outline-offset: 4px;
+  }
+}

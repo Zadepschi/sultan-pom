@@ -1,0 +1,265 @@
+
+@use '../../../app/styles/variables' as *;
+
+// DESKTOP
+.menu {
+  display: none;
+}
+
+// TABLET AND MOBILE
+@media (max-width: 1100px) {
+  .menu {
+    position: fixed;
+    inset: 0;
+    z-index: 99;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+
+    padding: 90px 24px 40px;
+    overflow: hidden;
+
+    background: $color-ivory;
+
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(-10px);
+
+    transition:
+      opacity $transition-base,
+      transform $transition-base,
+      visibility $transition-base;
+  }
+
+  .menuOpen {
+    visibility: visible;
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+  }
+
+  // CLOSE BUTTON
+  .closeButton {
+    position: absolute;
+    top: 22px;
+    right: 5%;
+    z-index: 3;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 44px;
+    height: 44px;
+    padding: 10px;
+
+    border: none;
+    background: transparent;
+    cursor: pointer;
+
+    span {
+      position: absolute;
+      width: 25px;
+      height: 1px;
+      background: $color-espresso;
+      transition: background $transition-fast;
+    }
+
+    span:first-child {
+      transform: rotate(45deg);
+    }
+
+    span:last-child {
+      transform: rotate(-45deg);
+    }
+
+    &:hover span {
+      background: $color-burgundy;
+    }
+
+    &:focus-visible {
+      outline: 1px solid $color-gold;
+      outline-offset: 3px;
+    }
+  }
+
+  // MENU CONTAINER
+  .container {
+    position: relative;
+    z-index: 2;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    max-width: 600px;
+    margin: auto;
+  }
+
+  // NAVIGATION LINKS
+  .links {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 25px;
+
+    width: 100%;
+  }
+
+  // MENU ITEM
+  .link {
+    position: relative;
+
+    color: $color-espresso;
+    font-family: $font-heading;
+    font-size: clamp(19px, 4vw, 23px);
+    font-weight: $font-medium;
+    letter-spacing: 0.08em;
+    text-align: center;
+    text-transform: uppercase;
+    text-decoration: none;
+
+    transition:
+      color $transition-fast,
+      opacity $transition-base;
+
+    &::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -8px;
+
+      width: 100%;
+      height: 1px;
+      background: $color-gold;
+
+      transform: scaleX(0);
+      transform-origin: center;
+      transition: transform $transition-base;
+    }
+
+    &:hover,
+    &:focus-visible {
+      color: $color-burgundy;
+      outline: none;
+
+      &::after {
+        transform: scaleX(1);
+      }
+    }
+  }
+
+  // BRAND SIGNATURE
+  .signature {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+
+    margin-top: 55px;
+
+    span {
+      color: $color-mocha;
+      font-family: $font-heading;
+      font-size: 13px;
+      font-weight: $font-medium;
+      letter-spacing: 5px;
+    }
+
+    small {
+      color: $color-text-muted;
+      font-family: $font-accent;
+      font-size: 16px;
+      font-style: italic;
+    }
+  }
+
+  // STATIC POMERANIAN
+  .mascot {
+    position: absolute;
+    right: -15px;
+    bottom: 0;
+    z-index: 1;
+
+    display: block;
+    width: clamp(130px, 35vw, 240px);
+    height: auto;
+
+    pointer-events: none;
+  }
+}
+
+// TABLET
+@media (min-width: 768px) and (max-width: 1100px) {
+  .links {
+    gap: 28px;
+  }
+
+  .link {
+    font-size: 23px;
+    letter-spacing: 0.09em;
+  }
+
+  .signature {
+    margin-top: 60px;
+
+    span {
+      font-size: 14px;
+    }
+
+    small {
+      font-size: 17px;
+    }
+  }
+
+  .mascot {
+    width: 290px;
+    right: -10px;
+  }
+}
+
+// SMALL MOBILE
+@media (max-width: 480px) {
+  .menu {
+    padding: 80px 18px 30px;
+  }
+
+  .links {
+    gap: 23px;
+  }
+
+  .link {
+    font-size: 19px;
+  }
+
+  .signature {
+    margin-top: 45px;
+  }
+
+  .closeButton {
+    top: 16px;
+    right: 18px;
+  }
+
+  .mascot {
+    width: clamp(130px, 35vw, 180px);
+  }
+}
+
+// REDUCED MOTION
+@media (prefers-reduced-motion: reduce) {
+  .menu,
+  .link,
+  .link::after,
+  .closeButton span {
+    transition: none;
+  }
+}

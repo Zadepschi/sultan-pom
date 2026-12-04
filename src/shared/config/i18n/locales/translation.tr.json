@@ -1,0 +1,77 @@
+
+{
+
+  "header": {
+    "navigation": {
+      "about": "Hakkımızda",
+      "dogs": "Köpeklerimiz",
+      "puppies": "Yavrularımız",
+      "awards": "Ödüller ve Belgeler",
+      "grooming": "Pet Kuaför",
+      "contact": "İletişim"
+    },
+    "home": "SULTAN POM — Ana Sayfa",
+    "openMenu": "Menüyü aç",
+    "closeMenu": "Menüyü kapat"
+  },
+
+  "contact": {
+    "eyebrow": "SULTAN POM",
+    "title": "İLETİŞİM",
+    "subtitle": "Sizinle tanışmaktan mutluluk duyarız.",
+    "description": "Pomeranian dostlarımız, yavrularımız ve bakım hizmetlerimiz hakkında bilgi almak için bizimle iletişime geçin. Size yardımcı olmaktan mutluluk duyarız.",
+    "phoneLabel": "TELEFON",
+    "whatsappLabel": "WHATSAPP",
+    "instagramLabel": "INSTAGRAM",
+    "addressLabel": "ADRESİMİZ",
+    "addressHint": "Haritada görüntülemek için tıklayın",
+    "signature": "Born to Be Royal.",
+    "mapTitle": "ANTALYA'DA BİZİ BULUN",
+    "mapNote": "SULTAN POM adresi – Antalya, Türkiye."
+  },
+
+  
+  "grooming": {
+  "eyebrow": "SULTAN POM SUNAR",
+  "title": "PET KUAFÖRÜ",
+  "subtitle": "Pomeranian Köpekler İçin Profesyonel Bakım",
+  "description": "SULTAN POM olarak Pomeranian dostlarımız için profesyonel tüy bakımı, hijyen, şekillendirme ve yarışma hazırlığı hizmetleri sunuyoruz. Her köpeğin tüy yapısını, ihtiyaçlarını ve karakterini dikkate alarak bakım uygulamalarımızı özenle planlıyoruz. Önceliğimiz sağlıklı tüy yapısı, bakımlı görünüm ve konforlu bir bakım deneyimidir.",
+  "book": "RANDEVU AL",
+  "introImageAlt": "Bakımlı Pomeranian köpeği",
+  "servicesLabel": "BAKIM HİZMETLERİMİZ",
+  "servicesTitle": "Pomeranian dostlarımız için özel bakım.",
+  "servicesDescription": "Her bakım hizmeti, Pomeranian ırkının tüy yapısı ve bireysel ihtiyaçları dikkate alınarak uygulanır.",
+  "services": [
+    {
+      "icon": "bath",
+      "title": "Kapsamlı Bakım",
+      "description": "Banyo, nazik kurutma, tarama ve yoğun çift katmanlı tüy yapısına uygun bakım."
+    },
+    {
+      "icon": "paw",
+      "title": "Hijyen ve Pati Bakımı",
+      "description": "Dostunuzun konforu ve temiz görünümü için tırnak, pati ve hijyen bölgelerinin bakımı."
+    },
+    {
+      "icon": "scissors",
+      "title": "Tüy Şekillendirme",
+      "description": "Pomeranian ırkının karakteristik görünümü ve tüy yapısı dikkate alınarak özenli şekillendirme."
+    },
+    {
+      "icon": "award",
+      "title": "Yarışma Hazırlığı",
+      "description": "Pomeranian dostlarımızın tüy ve genel görünümünün yarışma öncesinde özenle hazırlanması."
+    }
+  ],
+  "cosmeticsTitle": "Premium Profesyonel Bakım Ürünleri",
+  "cosmeticsDescription": "Her köpeğin tüy ve cilt özelliklerine uygun, kaliteli profesyonel şampuanlar, kondisyonerler ve bakım ürünleri kullanıyoruz.",
+  "approachLabel": "BAKIM YAKLAŞIMIMIZ",
+  "approachTitle": "Her köpeğe özel, özenli bakım.",
+  "approachText": "Bakım sürecinde köpeğinizin yaşı, tüy yapısı, deri durumu ve bireysel ihtiyaçları dikkate alınır. Uygun ürünler ve doğru tekniklerle, Pomeranian dostlarımızın tüy sağlığını ve konforunu destekleyen bir bakım planı oluşturuyoruz.",
+  "showLabel": "YARIŞMA ÖNCESİ HAZIRLIK",
+  "showTitle": "Sahneye hazır bir görünüm.",
+  "showText": "Yarışmalara katılan köpekler için tüy düzenleme ve yarışma öncesi hazırlık hizmetleri sunuyoruz. Hazırlık sürecini köpeğin tüy yapısına, mevcut durumuna ve etkinliğin gerekliliklerine göre planlıyoruz.",
+  "experienceImageAlt": "Profesyonel bakımı tamamlanmış Pomeranian",
+  "closingText": "Hizmetlerimiz hakkında bilgi almak ve Pomeranian dostunuz için randevu oluşturmak üzere bizimle iletişime geçin."
+}
+}

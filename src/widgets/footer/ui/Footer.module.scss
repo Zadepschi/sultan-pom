@@ -1,0 +1,149 @@
+
+@use '../../../app/styles/variables' as *;
+
+.footer {
+  background-color: $color-espresso;
+  color: $color-ivory;
+  padding: 70px 0 25px;
+}
+
+.container {
+  width: min(1200px, calc(100% - 48px));
+  margin: 0 auto;
+}
+
+.main {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr;
+  gap: 60px;
+  padding-bottom: 55px;
+}
+
+.brand {
+  max-width: 340px;
+}
+
+.logo {
+  display: inline-block;
+  margin-bottom: 20px;
+
+  img {
+    display: block;
+    width: 150px;
+    height: auto;
+    object-fit: contain;
+  }
+}
+
+.description {
+  color: rgba($color-ivory, 0.75);
+  font-size: 13px;
+  line-height: 1.8;
+  margin: 0 0 18px;
+}
+
+.slogan {
+  color: $color-gold;
+  font-family: $font-accent;
+  font-size: 20px;
+  font-style: italic;
+}
+
+.column {
+  h3 {
+    color: $color-gold;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    margin: 10px 0 25px;
+  }
+}
+
+.navigation,
+.contactLinks {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+
+  a {
+    color: rgba($color-ivory, 0.8);
+    font-size: 13px;
+    text-decoration: none;
+    transition: color 0.25s ease;
+
+    &:hover {
+      color: $color-gold;
+    }
+  }
+}
+
+.bottom {
+  border-top: 1px solid rgba($color-ivory, 0.15);
+  padding-top: 25px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 25px;
+
+  span {
+    color: rgba($color-ivory, 0.55);
+    font-size: 11px;
+  }
+}
+
+.legal {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+
+  a {
+    color: rgba($color-ivory, 0.6);
+    font-size: 11px;
+    text-decoration: none;
+    transition: color 0.25s ease;
+
+    &:hover {
+      color: $color-gold;
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .footer {
+    padding-top: 50px;
+  }
+
+  .main {
+    grid-template-columns: 1fr 1fr;
+    gap: 40px 25px;
+  }
+
+  .brand {
+    grid-column: 1 / -1;
+  }
+
+  .bottom {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .legal {
+    gap: 12px 18px;
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    width: calc(100% - 36px);
+  }
+
+  .main {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+
+  .brand {
+    grid-column: auto;
+  }
+}

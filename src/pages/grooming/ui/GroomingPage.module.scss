@@ -1,0 +1,637 @@
+@use '../../../app/styles/variables' as *;
+
+.groomingPage {
+  width: 100%;
+  overflow: hidden;
+  background: $color-ivory;
+  color: $color-espresso;
+}
+
+.intro,
+.services,
+.experience {
+  min-height: 100svh;
+  box-sizing: border-box;
+}
+
+/* INTRODUCTION */
+
+.intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 6%;
+  padding: clamp(36px, 6vh, 80px) 9%;
+  background: $color-white;
+}
+
+.introImage {
+  height: min(76svh, 760px);
+  min-height: 420px;
+  overflow: hidden;
+
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.introContent {
+  align-self: center;
+  max-width: 620px;
+  padding: 20px 0;
+
+  h1 {
+    margin: 18px 0 10px;
+    font-family: $font-heading;
+    font-size: clamp(3.2rem, 6.2vw, 6rem);
+    font-weight: 500;
+    letter-spacing: -0.07em;
+    line-height: 0.95;
+  }
+}
+
+.eyebrow,
+.sectionLabel {
+  display: block;
+  color: $color-gold;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.heroSubtitle {
+  margin: 16px 0;
+  color: $color-mocha;
+  font-family: $font-accent;
+  font-size: clamp(1.4rem, 2.5vw, 2rem);
+  font-style: italic;
+  line-height: 1.25;
+}
+
+.heroDescription {
+  max-width: 520px;
+  margin-bottom: 24px;
+  color: $color-text-muted;
+  font-size: $font-size-base;
+  line-height: 1.8;
+}
+
+.primaryButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 30px;
+  min-width: 190px;
+  padding: 15px 23px;
+  border: 1px solid $color-burgundy;
+  background: $color-burgundy;
+  color: $color-white;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.13em;
+  text-decoration: none;
+  transition:
+    background $transition-base,
+    color $transition-base,
+    border-color $transition-base;
+
+  span {
+    font-size: 1rem;
+  }
+
+  &:hover {
+    border-color: $color-mocha;
+    background: $color-mocha;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $color-gold;
+    outline-offset: 4px;
+  }
+}
+
+/* SERVICES — PREMIUM DESIGN */
+
+.services {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(40px, 6vh, 75px) 8%;
+  background:
+    radial-gradient(
+      ellipse at 50% 0%,
+      rgba($color-champagne, 0.45),
+      transparent 65%
+    ),
+    $color-ivory;
+}
+
+.sectionHeading {
+  max-width: 850px;
+  margin: 0 auto clamp(28px, 4vh, 42px);
+  text-align: center;
+
+  .sectionLabel {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+    color: $color-gold;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+  }
+
+  h2 {
+    margin: 18px 0 12px;
+    color: $color-burgundy;
+    font-family: $font-heading;
+    font-size: clamp(2.5rem, 4.2vw, 4.4rem);
+    font-weight: 500;
+    letter-spacing: -0.035em;
+    line-height: 1.05;
+  }
+
+  p {
+    max-width: 700px;
+    margin: 0 auto;
+    color: $color-text-muted;
+    font-size: $font-size-base;
+    line-height: 1.7;
+  }
+}
+
+.headingLine {
+  width: 65px;
+  height: 1px;
+  background: $color-gold;
+}
+
+.servicesGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  width: 100%;
+}
+
+.serviceCard {
+  display: grid;
+  grid-template-columns: 105px minmax(0, 1fr);
+  align-items: center;
+  min-height: 155px;
+  padding: 22px 25px;
+  border: 1px solid rgba($color-gold, 0.35);
+  border-radius: 20px;
+  background: rgba($color-white, 0.55);
+  box-shadow: 0 5px 18px rgba($color-espresso, 0.035);
+  transition:
+    transform $transition-base,
+    box-shadow $transition-base,
+    background $transition-base,
+    border-color $transition-base;
+
+  &:hover {
+    transform: translateY(-4px);
+    border-color: rgba($color-gold, 0.7);
+    background: $color-white;
+    box-shadow: 0 12px 28px rgba($color-espresso, 0.07);
+  }
+}
+
+.serviceIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  min-height: 90px;
+  padding-right: 22px;
+  border-right: 1px solid $color-gold;
+  color: $color-gold;
+
+  svg {
+    display: block;
+    width: 54px;
+    height: 54px;
+    flex-shrink: 0;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+}
+
+.serviceContent {
+  min-width: 0;
+  padding-left: 25px;
+
+  h3 {
+    margin: 0 0 10px;
+    color: $color-burgundy;
+    font-family: $font-heading;
+    font-size: clamp(1.15rem, 1.5vw, 1.5rem);
+    font-weight: 500;
+    line-height: 1.2;
+  }
+
+  p {
+    margin: 0;
+    color: $color-text-muted;
+    font-size: $font-size-sm;
+    line-height: 1.6;
+  }
+}
+
+/* COSMETICS BANNER */
+
+.cosmeticsInfo {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr);
+  align-items: center;
+  max-width: 1100px;
+  width: 100%;
+  margin: 24px auto 0;
+  padding: 22px 30px;
+  border: 1px solid rgba($color-gold, 0.75);
+  border-radius: 22px;
+  background: $color-burgundy;
+  color: $color-white;
+  box-shadow: 0 8px 24px rgba($color-burgundy, 0.12);
+}
+
+.cosmeticsIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  min-height: 75px;
+  padding-right: 25px;
+  border-right: 1px solid rgba($color-gold, 0.8);
+  color: $color-champagne;
+
+  svg {
+    display: block;
+    width: 65px;
+    height: 65px;
+    flex-shrink: 0;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+}
+
+.cosmeticsContent {
+  min-width: 0;
+  padding-left: 28px;
+
+  h3 {
+    margin: 0 0 8px;
+    color: $color-champagne;
+    font-family: $font-heading;
+    font-size: clamp(1.3rem, 2vw, 1.8rem);
+    font-weight: 500;
+    line-height: 1.2;
+  }
+
+  p {
+    margin: 0;
+    color: rgba($color-white, 0.9);
+    font-size: $font-size-sm;
+    line-height: 1.6;
+  }
+}
+
+/* APPROACH, SHOW PREPARATION AND BOOKING */
+
+.experience {
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  align-items: center;
+  gap: 7%;
+  padding: clamp(35px, 6vh, 75px) 10%;
+  background: $color-champagne;
+}
+
+.experienceImage {
+  height: min(78svh, 760px);
+  min-height: 420px;
+  overflow: hidden;
+
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.experienceContent {
+  h2 {
+    margin: 18px 0;
+    font-family: $font-accent;
+    font-size: clamp(2.2rem, 3.6vw, 3.7rem);
+    font-weight: 400;
+    line-height: 1.1;
+  }
+
+  > p {
+    color: $color-mocha;
+    font-size: $font-size-base;
+    line-height: 1.8;
+  }
+
+  .primaryButton {
+    margin-top: 22px;
+  }
+}
+
+.showContent {
+  margin-top: 28px;
+  padding-top: 24px;
+  border-top: 1px solid rgba($color-mocha, 0.22);
+
+  h3 {
+    margin: 14px 0;
+    color: $color-burgundy;
+    font-family: $font-accent;
+    font-size: clamp(2rem, 3vw, 3.1rem);
+    font-weight: 400;
+    line-height: 1.1;
+  }
+
+  p {
+    max-width: 520px;
+    color: $color-mocha;
+    font-size: $font-size-base;
+    line-height: 1.8;
+  }
+}
+
+.closingText {
+  margin-top: 18px;
+  color: $color-mocha;
+  font-size: $font-size-sm;
+  line-height: 1.7;
+}
+
+/* LAPTOPS AND SHORT VIEWPORTS */
+
+@media (min-width: 769px) and (max-height: 800px) {
+  .intro,
+  .services,
+  .experience {
+    padding-top: 30px;
+    padding-bottom: 30px;
+  }
+
+  .introImage,
+  .experienceImage {
+    height: 72svh;
+    min-height: 360px;
+  }
+
+  .heroDescription,
+  .experienceContent > p,
+  .showContent p {
+    line-height: 1.65;
+  }
+
+  .sectionHeading {
+    margin-bottom: 22px;
+
+    h2 {
+      margin: 12px 0 8px;
+    }
+
+    p {
+      line-height: 1.5;
+    }
+  }
+
+  .serviceCard {
+    min-height: 125px;
+    padding: 15px 20px;
+  }
+
+  .cosmeticsInfo {
+    margin-top: 16px;
+    padding: 15px 25px;
+  }
+}
+
+/* TABLETS */
+
+@media (max-width: 900px) {
+  .services {
+    padding: 55px 5%;
+  }
+
+  .serviceCard {
+    grid-template-columns: 80px minmax(0, 1fr);
+    padding: 20px 16px;
+  }
+
+  .serviceIcon {
+    padding-right: 14px;
+
+    svg {
+      width: 45px;
+      height: 45px;
+    }
+  }
+
+  .serviceContent {
+    padding-left: 17px;
+  }
+}
+
+/* TABLETS AND MOBILE */
+
+@media (max-width: 768px) {
+  .intro,
+  .services,
+  .experience {
+    min-height: 100svh;
+  }
+
+  .intro {
+    grid-template-columns: 1fr;
+    gap: 25px;
+    padding: 28px 22px 42px;
+  }
+
+  .introImage {
+    height: 38svh;
+    min-height: 240px;
+    max-height: 390px;
+  }
+
+  .introContent {
+    padding: 0 5px;
+
+    h1 {
+      margin-top: 14px;
+      font-size: clamp(3rem, 12vw, 5rem);
+    }
+  }
+
+  .heroSubtitle {
+    margin: 12px 0;
+  }
+
+  .heroDescription {
+    margin-bottom: 20px;
+  }
+
+  .services {
+    padding: 65px 20px;
+  }
+
+  .sectionHeading {
+    margin-bottom: 32px;
+  }
+
+  .servicesGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .experience {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    padding: 55px 22px;
+  }
+
+  .experienceImage {
+    height: 38svh;
+    min-height: 240px;
+    max-height: 400px;
+  }
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 600px) {
+  .services {
+    min-height: auto;
+    padding: 65px 20px;
+  }
+
+  .sectionHeading {
+    margin-bottom: 30px;
+
+    .sectionLabel {
+      gap: 10px;
+      font-size: 0.65rem;
+    }
+
+    h2 {
+      font-size: 2.3rem;
+      line-height: 1.1;
+    }
+
+    p {
+      font-size: $font-size-sm;
+    }
+  }
+
+  .headingLine {
+    width: 35px;
+  }
+
+  .servicesGrid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .serviceCard {
+    min-height: 120px;
+    grid-template-columns: 75px minmax(0, 1fr);
+    padding: 18px 15px;
+  }
+
+  .serviceIcon {
+    min-height: 75px;
+
+    svg {
+      width: 43px;
+      height: 43px;
+    }
+  }
+
+  .serviceContent {
+    padding-left: 17px;
+
+    h3 {
+      font-size: 1.2rem;
+    }
+
+    p {
+      font-size: $font-size-sm;
+    }
+  }
+
+  .cosmeticsInfo {
+    grid-template-columns: 65px minmax(0, 1fr);
+    gap: 0;
+    margin-top: 18px;
+    padding: 18px 14px;
+    border-radius: 16px;
+  }
+
+  .cosmeticsIcon {
+    min-height: 65px;
+    padding-right: 12px;
+
+    svg {
+      width: 43px;
+      height: 43px;
+    }
+  }
+
+  .cosmeticsContent {
+    padding-left: 15px;
+
+    h3 {
+      font-size: 1.1rem;
+    }
+
+    p {
+      font-size: 0.8rem;
+    }
+  }
+
+  .intro {
+    padding: 22px 20px 38px;
+  }
+
+  .introImage {
+    height: 34svh;
+    min-height: 220px;
+  }
+
+  .heroSubtitle {
+    font-size: 1.4rem;
+  }
+
+  .heroDescription {
+    font-size: $font-size-sm;
+    line-height: 1.7;
+  }
+
+  .experience {
+    padding: 45px 20px;
+  }
+
+  .experienceImage {
+    height: 34svh;
+    min-height: 220px;
+  }
+
+  .experienceContent h2 {
+    font-size: 2.3rem;
+  }
+
+  .showContent {
+    margin-top: 25px;
+    padding-top: 22px;
+  }
+}
