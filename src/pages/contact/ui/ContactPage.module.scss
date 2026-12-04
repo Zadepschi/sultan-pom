@@ -9,10 +9,14 @@
   color: $color-espresso;
 }
 
+// ========================================
+// CONTACT SECTION
+// ========================================
+
 .contact {
   width: min(100% - 14%, 1440px);
   margin: 0 auto;
-  padding: 35px 0 28px;
+  padding: 48px 0 38px;
 }
 
 .contactContent {
@@ -21,96 +25,269 @@
   margin: 0 auto;
 }
 
-.eyebrow,
-.contactLabel {
+.eyebrow {
   display: block;
-  color: $color-gold;
-  font-size: 0.65rem;
-  font-weight: 600;
-  letter-spacing: 0.18em;
+  color: $color-burgundy;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
 }
 
+.intro {
+  max-width: 720px;
+}
+
 .contactContent h1 {
-  margin: 12px 0 6px;
+  margin: 14px 0 8px;
+  color: $color-espresso;
   font-family: $font-heading;
-  font-size: clamp(2.8rem, 5vw, 4.5rem);
+  font-size: clamp(3.2rem, 6vw, 5rem);
   font-weight: 500;
-  letter-spacing: -0.07em;
+  letter-spacing: -0.065em;
   line-height: 1;
 }
 
 .subtitle {
-  margin: 8px 0 12px;
-  color: $color-mocha;
+  margin: 12px 0 16px;
+  color: $color-burgundy;
   font-family: $font-accent;
-  font-size: clamp(1.2rem, 2vw, 1.6rem);
+  font-size: clamp(1.35rem, 2.5vw, 1.8rem);
   font-style: italic;
+  line-height: 1.45;
+}
+
+.goldLine {
+  display: block;
+  width: 64px;
+  height: 3px;
+  margin: 18px 0;
+  border-radius: 3px;
+  background: $color-gold;
 }
 
 .description {
   max-width: 650px;
-  margin: 0 0 22px;
-  color: $color-text-muted;
-  font-size: $font-size-sm;
-  line-height: 1.7;
+  margin: 0 0 30px;
+  color: $color-espresso;
+  font-size: 0.95rem;
+  line-height: 1.75;
 }
+
+// ========================================
+// CONTACT CARDS
+// ========================================
 
 .contactDetails {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 20px 40px;
-  padding-top: 20px;
+  gap: 14px;
+  padding-top: 26px;
   border-top: 1px solid $color-border;
 }
 
-.contactItem {
+.contactCard {
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 5px;
-}
-
-.contactValue,
-.addressLink {
+  align-items: center;
+  gap: 18px;
+  min-width: 0;
+  min-height: 94px;
+  padding: 18px 22px;
+  border: 1px solid rgba(130, 94, 72, 0.14);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.55);
   color: $color-espresso;
-  font-family: $font-heading;
-  font-size: clamp(1rem, 1.5vw, 1.3rem);
-  line-height: 1.4;
   text-decoration: none;
-  transition: color $transition-base;
+  transition:
+    border-color $transition-base,
+    background $transition-base,
+    transform $transition-base,
+    box-shadow $transition-base;
 
   &:hover {
-    color: $color-burgundy;
+    border-color: $color-gold;
+    background: #fffaf3;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(66, 36, 29, 0.07);
+
+    .cardArrow {
+      transform: translate(3px, -3px);
+      color: $color-burgundy;
+    }
+
+    .contactIcon {
+      background: $color-burgundy;
+      color: $color-ivory;
+    }
+  }
+
+  &:focus-visible {
+    outline: 2px solid $color-burgundy;
+    outline-offset: 4px;
   }
 }
 
-.addressLink {
+.contactIcon {
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  max-width: 520px;
-  font-size: 1rem;
+  flex: 0 0 48px;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: rgba(122, 42, 51, 0.08);
+  color: $color-burgundy;
+  transition:
+    background $transition-base,
+    color $transition-base;
+
+  svg {
+    width: 22px;
+    height: 22px;
+    stroke-width: 1.8;
+  }
 }
 
-.addressHint {
-  margin-top: 3px;
+.contactInfo {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  gap: 5px;
+}
+
+.contactLabel {
+  display: block;
   color: $color-burgundy;
-  font-family: $font-body;
-  font-size: 0.65rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
+  font-size: 0.67rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
   text-transform: uppercase;
 }
 
+.contactValue {
+  color: $color-espresso;
+  font-family: $font-heading;
+  font-size: clamp(1rem, 1.5vw, 1.25rem);
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.cardArrow {
+  flex: 0 0 21px;
+  width: 21px;
+  height: 21px;
+  color: $color-burgundy;
+  transition:
+    transform $transition-base,
+    color $transition-base;
+}
+
+// ========================================
+// ADDRESS CARD
+// ========================================
+
+.addressCard {
+  grid-column: 1 / -1;
+  padding: 24px;
+  border: 1px solid rgba(130, 94, 72, 0.16);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.42);
+}
+
+.addressTop {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.addressIcon {
+  display: flex;
+  flex: 0 0 44px;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(166, 120, 52, 0.12);
+  color: $color-burgundy;
+
+  svg {
+    width: 23px;
+    height: 23px;
+    stroke-width: 1.7;
+  }
+}
+
+.addressInfo {
+  flex: 1;
+  min-width: 0;
+}
+
+.addressText {
+  max-width: 650px;
+  margin: 9px 0 0;
+  color: $color-espresso;
+  font-size: 0.98rem;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+.mapLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  width: fit-content;
+  max-width: 100%;
+  min-height: 44px;
+  margin: 20px 0 0 60px;
+  padding: 10px 16px;
+  border: 1px solid $color-burgundy;
+  border-radius: 6px;
+  color: $color-burgundy;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition:
+    background $transition-base,
+    color $transition-base;
+
+  span {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+  }
+
+  &:hover {
+    background: $color-burgundy;
+    color: $color-ivory;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $color-burgundy;
+    outline-offset: 4px;
+  }
+}
+
+// ========================================
+// SIGNATURE
+// ========================================
+
 .signature {
   display: block;
-  margin-top: 20px;
+  margin-top: 28px;
   color: $color-gold;
   font-family: $font-accent;
-  font-size: 1.1rem;
+  font-size: 1.35rem;
   font-style: italic;
 }
+
+// ========================================
+// MAP SECTION
+// ========================================
 
 .mapSection {
   display: flex;
@@ -119,8 +296,28 @@
   width: min(100% - 14%, 1180px);
   min-height: 380px;
   margin: 0 auto;
-  padding: 20px 0 30px;
+  padding: 28px 0 38px;
   border-top: 1px solid $color-border;
+}
+
+.mapHeading {
+  margin-bottom: 18px;
+
+  h2 {
+    margin: 8px 0;
+    color: $color-espresso;
+    font-family: $font-heading;
+    font-size: clamp(1.8rem, 3vw, 2.5rem);
+    font-weight: 500;
+    letter-spacing: -0.045em;
+  }
+
+  p {
+    margin: 0;
+    color: $color-text-muted;
+    font-size: 0.9rem;
+    line-height: 1.6;
+  }
 }
 
 .mapFrame {
@@ -129,7 +326,9 @@
   min-height: 320px;
   overflow: hidden;
   border: 1px solid $color-border;
+  border-radius: 14px;
   background: #E8D9C8;
+  box-shadow: 0 8px 24px rgba(66, 36, 29, 0.06);
 
   iframe {
     display: block;
@@ -141,122 +340,238 @@
   }
 }
 
-.mapHeading {
-  margin-bottom: 12px;
+// ========================================
+// TABLET
+// ========================================
 
-  h2 {
-    margin: 5px 0;
-    font-family: $font-heading;
-    font-size: clamp(1.5rem, 2.5vw, 2rem);
-    font-weight: 500;
-    letter-spacing: -0.04em;
+@media (max-width: 900px) {
+  .contact {
+    width: calc(100% - 64px);
   }
 
-  p {
-    margin: 0;
-    color: $color-text-muted;
-    font-size: 0.75rem;
+  .mapSection {
+    width: calc(100% - 64px);
+  }
+
+  .contactDetails {
+    gap: 12px;
+  }
+
+  .contactCard {
+    gap: 13px;
+    padding: 16px;
   }
 }
 
-
+// ========================================
+// MOBILE
+// ========================================
 
 @media (max-width: 640px) {
   .contact {
     width: calc(100% - 40px);
-    padding: 24px 0 20px;
+    padding: 30px 0 24px;
   }
 
   .contactContent h1 {
-    margin-top: 10px;
-    font-size: 3rem;
+    margin: 12px 0 8px;
+    font-size: clamp(2.8rem, 12vw, 3.6rem);
+    letter-spacing: -0.06em;
+  }
+
+  .eyebrow {
+    font-size: 0.65rem;
+    letter-spacing: 0.18em;
   }
 
   .subtitle {
-    margin: 8px 0;
-    font-size: 1.25rem;
+    margin: 10px 0 12px;
+    font-size: 1.3rem;
+    line-height: 1.5;
+  }
+
+  .goldLine {
+    width: 52px;
+    margin: 16px 0;
   }
 
   .description {
-    margin-bottom: 16px;
-    font-size: 0.82rem;
-    line-height: 1.55;
+    margin-bottom: 24px;
+    font-size: 0.94rem;
+    line-height: 1.7;
   }
 
   .contactDetails {
-   grid-template-columns: 1fr;
-  gap: 14px;
-  padding-top: 16px;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    padding-top: 22px;
   }
 
-  .contactValue,
-  .addressLink {
-    font-size: 0.95rem;
-    overflow-wrap: anywhere;
+  .contactCard {
+    min-height: 82px;
+    gap: 15px;
+    padding: 15px 16px;
+    border-radius: 12px;
+  }
+
+  .contactIcon {
+    flex-basis: 44px;
+    width: 44px;
+    height: 44px;
+
+    svg {
+      width: 21px;
+      height: 21px;
+    }
   }
 
   .contactLabel {
-    font-size: 0.58rem;
+    font-size: 0.64rem;
+    letter-spacing: 0.13em;
   }
 
-  .addressHint {
-    font-size: 0.58rem;
+  .contactValue {
+    font-size: 1.08rem;
+  }
+
+  .cardArrow {
+    width: 19px;
+    height: 19px;
+  }
+
+  .addressCard {
+    padding: 19px 16px;
+    border-radius: 12px;
+  }
+
+  .addressTop {
+    gap: 12px;
+  }
+
+  .addressIcon {
+    flex-basis: 38px;
+    width: 38px;
+    height: 38px;
+
+    svg {
+      width: 21px;
+      height: 21px;
+    }
+  }
+
+  .addressText {
+    margin-top: 8px;
+    font-size: 0.95rem;
+    line-height: 1.65;
+  }
+
+  .mapLink {
+    display: flex;
+    width: 100%;
+    margin: 18px 0 0;
+    padding: 11px 12px;
+    font-size: 0.65rem;
+    letter-spacing: 0.045em;
+  }
+
+  .mapLink span {
+    gap: 7px;
   }
 
   .signature {
-    margin-top: 15px;
-    font-size: 1rem;
+    margin-top: 23px;
+    font-size: 1.25rem;
   }
+
+  // Map
 
   .mapSection {
-    min-height: 340px;
-    padding: 16px 0 20px;
-  }
-
-  .mapFrame {
-    min-height: 260px;
-  }
-
-  .mapFrame iframe {
-    min-height: 260px;
+    width: calc(100% - 40px);
+    min-height: auto;
+    padding: 25px 0 28px;
   }
 
   .mapHeading {
-    margin-bottom: 10px;
+    margin-bottom: 14px;
 
     h2 {
-      font-size: 1.5rem;
+      margin: 8px 0 5px;
+      font-size: clamp(1.55rem, 7vw, 2rem);
+      line-height: 1.2;
     }
 
     p {
-      font-size: 0.7rem;
+      font-size: 0.82rem;
+      line-height: 1.5;
     }
   }
 
+  .mapFrame {
+    flex: none;
+    min-height: 280px;
+    border-radius: 12px;
 
+    iframe {
+      min-height: 280px;
+    }
+  }
 }
 
-@media (max-height: 750px) and (min-width: 641px) {
+// ========================================
+// SMALL MOBILE
+// ========================================
+
+@media (max-width: 380px) {
   .contact {
-    padding-top: 20px;
-    padding-bottom: 15px;
-  }
-
-  .description {
-    margin-bottom: 14px;
-  }
-
-  .contactDetails {
-    gap: 12px 30px;
-    padding-top: 14px;
-  }
-
-  .signature {
-    margin-top: 12px;
+    width: calc(100% - 32px);
   }
 
   .mapSection {
-    padding-top: 12px;
-    padding-bottom: 15px;
+    width: calc(100% - 32px);
+  }
+
+  .contactContent h1 {
+    font-size: 2.7rem;
+  }
+
+  .contactValue {
+    font-size: 0.98rem;
+  }
+
+  .addressText {
+    font-size: 0.88rem;
+  }
+
+  .mapLink {
+    font-size: 0.59rem;
+  }
+}
+
+// ========================================
+// SHORT DESKTOP SCREENS
+// ========================================
+
+@media (max-height: 750px) and (min-width: 641px) {
+  .contact {
+    padding-top: 25px;
+    padding-bottom: 20px;
+  }
+
+  .description {
+    margin-bottom: 20px;
+  }
+
+  .contactDetails {
+    gap: 12px;
+    padding-top: 18px;
+  }
+
+  .signature {
+    margin-top: 18px;
+  }
+
+  .mapSection {
+    padding-top: 18px;
+    padding-bottom: 22px;
   }
 }

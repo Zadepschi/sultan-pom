@@ -1,5 +1,12 @@
 
 import { useTranslation } from 'react-i18next';
+import {
+  Phone,
+  MessageCircle,
+  Camera,
+  MapPin,
+  ArrowUpRight,
+} from 'lucide-react';
 
 import styles from './ContactPage.module.scss';
 
@@ -9,7 +16,7 @@ const PHONE_LINK = '905305545116';
 const INSTAGRAM_URL = 'https://www.instagram.com/sultanpom/';
 
 const ADDRESS =
-  'Kültür Kent Sitesi, 2376 Aydınlık Sokak 3, D Blok, Daire: 2, Güzeloba Mahallesi, Antalya ';
+  'Kültür Kent Sitesi, 2376 Aydınlık Sokak 3, D Blok, Daire: 2, Güzeloba Mahallesi, Antalya';
 
 const MAP_URL =
   'https://www.google.com/maps?q=36.868005,30.828784';
@@ -21,82 +28,128 @@ export const ContactPage = () => {
   const { t } = useTranslation();
 
   return (
-    <div className={styles.contactPage}>
+    <main className={styles.contactPage}>
       <section className={styles.contact}>
         <div className={styles.contactContent}>
-          <span className={styles.eyebrow}>
-            {t('contact.eyebrow')}
-          </span>
+          <div className={styles.intro}>
+            <span className={styles.eyebrow}>
+              {t('contact.eyebrow')}
+            </span>
 
-          <h1>{t('contact.title')}</h1>
+            <h1>{t('contact.title')}</h1>
 
-          <p className={styles.subtitle}>
-            {t('contact.subtitle')}
-          </p>
+            <p className={styles.subtitle}>
+              {t('contact.subtitle')}
+            </p>
 
-          <p className={styles.description}>
-            {t('contact.description')}
-          </p>
+            <span className={styles.goldLine} />
+
+            <p className={styles.description}>
+              {t('contact.description')}
+            </p>
+          </div>
 
           <div className={styles.contactDetails}>
-            <div className={styles.contactItem}>
-              <span className={styles.contactLabel}>
-                {t('contact.phoneLabel')}
+            {/* Phone */}
+            <a
+              href={`tel:+${PHONE_LINK}`}
+              className={styles.contactCard}
+            >
+              <span className={styles.contactIcon}>
+  <Phone />
+</span>
+
+              <span className={styles.contactInfo}>
+                <span className={styles.contactLabel}>
+                  {t('contact.phoneLabel')}
+                </span>
+
+                <span className={styles.contactValue}>
+                  {PHONE_DISPLAY}
+                </span>
               </span>
 
-              <a
-                href={`tel:+${PHONE_LINK}`}
-                className={styles.contactValue}
-              >
-                {PHONE_DISPLAY}
-              </a>
-            </div>
+              <ArrowUpRight className={styles.cardArrow} />
+            </a>
 
-            <div className={styles.contactItem}>
-              <span className={styles.contactLabel}>
-                {t('contact.whatsappLabel')}
+            {/* WhatsApp */}
+            <a
+              href={`https://wa.me/${PHONE_LINK}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={styles.contactCard}
+            >
+              <span className={styles.contactIcon}>
+                <MessageCircle />
               </span>
 
-              <a
-                href={`https://wa.me/${PHONE_LINK}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={styles.contactValue}
-              >
-                WhatsApp <span aria-hidden="true">↗</span>
-              </a>
-            </div>
+              <span className={styles.contactInfo}>
+                <span className={styles.contactLabel}>
+                  {t('contact.whatsappLabel')}
+                </span>
 
-            <div className={styles.contactItem}>
-              <span className={styles.contactLabel}>
-                {t('contact.instagramLabel')}
+                <span className={styles.contactValue}>
+                  WhatsApp
+                </span>
               </span>
 
-              <a
-                href={INSTAGRAM_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={styles.contactValue}
-              >
-                @sultanpom <span aria-hidden="true">↗</span>
-              </a>
-            </div>
+              <ArrowUpRight className={styles.cardArrow} />
+            </a>
 
-            <div className={styles.contactItem}>
-              <span className={styles.contactLabel}>
-                {t('contact.addressLabel')}
+            {/* Instagram */}
+            <a
+              href={INSTAGRAM_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={styles.contactCard}
+            >
+              <span className={styles.contactIcon}>
+  <Camera />
+</span>
+
+              <span className={styles.contactInfo}>
+                <span className={styles.contactLabel}>
+                  {t('contact.instagramLabel')}
+                </span>
+
+                <span className={styles.contactValue}>
+                  @sultanpom
+                </span>
               </span>
+
+              <ArrowUpRight className={styles.cardArrow} />
+            </a>
+
+            {/* Address */}
+            <div className={styles.addressCard}>
+              <div className={styles.addressTop}>
+                <span className={styles.addressIcon}>
+                  <MapPin />
+                </span>
+
+                <div className={styles.addressInfo}>
+                  <span className={styles.contactLabel}>
+                    {t('contact.addressLabel')}
+                  </span>
+
+                  <p className={styles.addressText}>
+                    {ADDRESS}
+                  </p>
+                </div>
+              </div>
 
               <a
                 href={MAP_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={styles.addressLink}
+                className={styles.mapLink}
               >
-                {ADDRESS}
-                <span className={styles.addressHint}>
-                  {t('contact.addressHint')} ↗
+                <span>
+                  <MapPin size={17} />
+                  {t('contact.addressHint')}
                 </span>
+
+                <ArrowUpRight size={19} />
               </a>
             </div>
           </div>
@@ -107,6 +160,7 @@ export const ContactPage = () => {
         </div>
       </section>
 
+      {/* Google Maps */}
       <section
         className={styles.mapSection}
         aria-labelledby="contact-map-title"
@@ -133,6 +187,6 @@ export const ContactPage = () => {
           />
         </div>
       </section>
-    </div>
+    </main>
   );
 };
