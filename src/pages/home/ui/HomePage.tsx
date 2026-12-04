@@ -82,14 +82,13 @@ const content = {
   },
 };
 
-const WHATSAPP_NUMBER = '905XXXXXXXXX';
 
 export const HomePage = () => {
   const { locale } = useOutletContext<LayoutContext>();
 
   const t = content[locale];
 
-  const whatsappLink = `https://wa.me/${WHATSAPP_NUMBER}`;
+ 
 
   return (
     <div className={styles.home}>

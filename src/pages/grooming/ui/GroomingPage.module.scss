@@ -658,3 +658,54 @@
     padding-top: 22px;
   }
 }
+
+
+/* FIX: BUTTON ARROW */
+
+.primaryButton {
+  span.buttonArrow {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+
+    width: auto !important;
+    min-width: 0 !important;
+    height: auto !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    border: none !important;
+    border-radius: 0 !important;
+
+    background: none !important;
+    background-color: transparent !important;
+
+    color: inherit !important;
+
+    box-shadow: none !important;
+    outline: none;
+
+    font-size: 1.1rem;
+    line-height: 1;
+
+    -webkit-appearance: none;
+    appearance: none;
+  }
+}
+
+.primaryButton:hover span.buttonArrow,
+.primaryButton:focus span.buttonArrow,
+.primaryButton:active span.buttonArrow {
+  background: none !important;
+  background-color: transparent !important;
+  color: inherit !important;
+}
+
+@media (max-width: 768px) {
+  .primaryButton span.buttonArrow {
+    background: transparent !important;
+    background-color: transparent !important;
+    color: inherit !important;
+  }
+}
