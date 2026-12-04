@@ -114,6 +114,29 @@
   }
 }
 
+
+.buttonArrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  height: auto;
+  padding: 0;
+  border: 0;
+  background: transparent !important;
+  color: inherit !important;
+  font-size: 1.1rem;
+  line-height: 1;
+  transition: transform $transition-base;
+
+  &:hover {
+    background: transparent !important;
+  }
+}
+
+.primaryButton:hover .buttonArrow {
+  transform: translate(3px, -3px);
+}
 /* SERVICES — PREMIUM DESIGN */
 
 .services {

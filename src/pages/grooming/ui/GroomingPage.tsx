@@ -87,7 +87,9 @@ export const GroomingPage = () => {
             className={styles.primaryButton}
           >
             {t('grooming.book')}
-            <span aria-hidden="true">↗</span>
+            <span className={styles.buttonArrow} aria-hidden="true">
+  ↗
+</span>
           </a>
         </div>
       </section>
@@ -176,7 +178,7 @@ export const GroomingPage = () => {
             className={styles.primaryButton}
           >
             {t('grooming.book')}
-            <span aria-hidden="true">↗</span>
+            <span className={styles.buttonArrow} aria-hidden="true">↗</span>
           </a>
         </div>
       </section>
