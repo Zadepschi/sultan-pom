@@ -2,11 +2,14 @@
 import { useTranslation } from 'react-i18next';
 import {
   Phone,
-  MessageCircle,
-  Camera,
   MapPin,
   ArrowUpRight,
 } from 'lucide-react';
+
+import {
+  FaWhatsapp,
+  FaInstagram,
+} from 'react-icons/fa';
 
 import styles from './ContactPage.module.scss';
 
@@ -79,9 +82,9 @@ export const ContactPage = () => {
               rel="noopener noreferrer"
               className={styles.contactCard}
             >
-              <span className={styles.contactIcon}>
-                <MessageCircle />
-              </span>
+            <span className={styles.contactIcon}>
+  <FaWhatsapp />
+</span>
 
               <span className={styles.contactInfo}>
                 <span className={styles.contactLabel}>
@@ -104,7 +107,7 @@ export const ContactPage = () => {
               className={styles.contactCard}
             >
               <span className={styles.contactIcon}>
-  <Camera />
+  <FaInstagram />
 </span>
 
               <span className={styles.contactInfo}>
