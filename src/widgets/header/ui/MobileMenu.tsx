@@ -1,4 +1,5 @@
 
+import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 
 import styles from './MobileMenu.module.scss';
@@ -51,8 +52,8 @@ export const MobileMenu = ({
       <div className={styles.container}>
         <div className={styles.links}>
           {navigation.map((item, index) => (
-            <a
-              href={item.href}
+            <Link
+              to={item.href}
               key={item.href}
               className={styles.link}
               onClick={onClose}
@@ -64,7 +65,7 @@ export const MobileMenu = ({
               }}
             >
               {item.label}
-            </a>
+            </Link>
           ))}
         </div>
 
