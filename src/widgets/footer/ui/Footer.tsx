@@ -73,7 +73,7 @@ export const Footer = ({ locale }: FooterProps) => {
           <div className={styles.brand}>
             <a href="/" className={styles.logo}>
               <img
-                src="/images/brand/logoSultanpom.png"
+                src="/images/brand/logoSultanpomFooter.png"
                 alt="SULTAN POM"
               />
             </a>
