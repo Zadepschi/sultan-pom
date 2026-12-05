@@ -46,6 +46,10 @@ const content = {
   },
 };
 
+
+const INSTAGRAM_URL = 'https://www.instagram.com/sultanpom/';
+const PHONE_LINK = '905305545116';
+
 export const Footer = ({ locale }: FooterProps) => {
   const t = content[locale];
 
@@ -99,13 +103,22 @@ export const Footer = ({ locale }: FooterProps) => {
             <h3>{t.contact}</h3>
 
             <div className={styles.contactLinks}>
-              <a href="https://wa.me/905XXXXXXXXX" target="_blank" rel="noreferrer">
-                WhatsApp
-              </a>
-              <a href="https://instagram.com/" target="_blank" rel="noreferrer">
-                Instagram
-              </a>
-            </div>
+  <a
+    href={`https://wa.me/${PHONE_LINK}`}
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    WhatsApp
+  </a>
+
+  <a
+    href={INSTAGRAM_URL}
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    Instagram
+  </a>
+</div>
           </div>
         </div>
 
