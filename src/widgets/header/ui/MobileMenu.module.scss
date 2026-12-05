@@ -263,3 +263,16 @@
     transition: none;
   }
 }
+
+
+// EXTRA SMALL MOBILE
+@media (max-width: 400px) {
+  .link {
+    font-size: 15px !important;
+    letter-spacing: 0.04em;
+  }
+
+  .links {
+    gap: 18px;
+  }
+}
