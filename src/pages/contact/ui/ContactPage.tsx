@@ -34,6 +34,10 @@ export const ContactPage = () => {
     <main className={styles.contactPage}>
       <section className={styles.contact}>
         <div className={styles.contactContent}>
+<div className={styles.dogWatermark} aria-hidden="true">
+  <img src="/images/contacts/booContact.png" alt="Pomeranian" />
+</div>
+
           <div className={styles.intro}>
             <span className={styles.eyebrow}>
               {t('contact.eyebrow')}
