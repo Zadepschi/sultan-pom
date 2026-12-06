@@ -15,6 +15,56 @@
     "closeMenu": "Menüyü kapat"
   },
 
+  "about": {
+    "heroEyebrow": "ANTALYA · SULTAN POM DÜNYASI",
+    "ownerName": "Olga Sultan",
+    "ownerRole": "SULTAN POM KURUCUSU",
+    "heroTitle": "Profesyonel deneyim, özel bir sevgi.",
+    "heroIntro": "Ben Olga Sultan. Hayvanlara duyduğum sevgi ve yıllara dayanan deneyimimle Antalya’da SULTAN POM’u kurdum. Hayatımı Pomeranian ırkına, onların bakımına ve sağlıklı gelişimine adadım.",
+    "experience": "20 yıllık köpeklerle çalışma deneyimi ve Pomeranian ırkına odaklanan 15 yıl.",
+    "signature": "Born to Be Royal",
+    "ownerImageAlt": "SULTAN POM kurucusu Olga Sultan, Pomeranian köpeğiyle",
+
+    "storyLabel": "HİKÂYEMİZ",
+    "storyTitle": "Hayvan sevgisiyle başlayan bir yolculuk.",
+    "storyText": "Köpekler ve kediler her zaman hayatımın bir parçası oldu. Köpeklerle profesyonel olarak çalıştığım 20 yıllık deneyimim, zaman içinde Pomeranian ırkına duyduğum özel ilgiyle birleşti. Son 15 yıldır çalışmalarımı özellikle Pomeranian ırkına odaklayarak sürdürüyorum. Bugün Antalya’da SULTAN POM çatısı altında deneyimimi, sevgimi ve bu özel ırka duyduğum tutkuyu bir araya getiriyorum.",
+    "storyImageAlt": "SULTAN POM Pomeranian yavruları",
+
+    "philosophyLabel": "FELSEFEMİZ",
+    "philosophyTitle": "Her köpek özeldir.",
+    "philosophyText": "Yaklaşımımızın merkezinde sevgi, sorumluluk ve profesyonel bakım yer alır. Köpeklerimizin sağlığına, beslenmesine, günlük aktivitelerine, sosyalleşmesine ve genel refahına özen gösteriyoruz. Amacımız yalnızca güzel görünen Pomeranianlar değil; mutlu, bakımlı ve sevgi dolu bir ortamda büyüyen köpekler yetiştirmektir.",
+    "philosophyImageAlt": "SULTAN POM Pomeranian köpeği",
+
+    "facilitiesLabel": "YAŞAM ALANLARIMIZ",
+    "facilitiesTitle": "Bir evin sıcaklığı, bir bahçenin özgürlüğü.",
+    "facilitiesText": "Köpeklerimiz bizimle birlikte ev ortamında yaşar. Evimizin bahçesi, onların oyun oynaması, hareket etmesi ve açık havada vakit geçirmesi için alan sunar. Günlük yaşamlarında aktivite, dinlenme ve insanlarla iletişim önemli bir yer tutar. Temiz, güvenli ve sevgi dolu bir ortamda yaşamaları bizim için önceliklidir.",
+    "facilitiesImageAlt": "SULTAN POM köpekleri evin bahçesinde",
+
+    "puppiesLabel": "YAVRULARIMIZA ÖZEN",
+    "puppiesTitle": "Yeni hayatlarına sevgiyle hazırlanırlar.",
+    "puppiesText": "Yavrularımızın gelişimini yakından takip ediyor; veteriner kontrolüne, yaşlarına uygun beslenmeye, günlük bakıma ve sosyalleşmeye önem veriyoruz. Yeni aileleriyle buluşmadan önce ihtiyaçlarına uygun hazırlık sürecinden geçmelerine özen gösteriyoruz. Gelecekteki sahiplerine bakım, beslenme ve alışma süreci hakkında bilgi veriyor, yavrularımız yeni yuvalarına gittikten sonra da onlarla iletişimimizi sürdürüyoruz.",
+    "puppiesNote": "SULTAN POM için sorumluluk, yavrunun yeni ailesine kavuşmasıyla sona ermez.",
+    "puppiesImageAlt": "SULTAN POM Pomeranian yavruları",
+
+    "groomingLabel": "PROFESYONEL GROOMING",
+    "groomingTitle": "Pomeranian ırkına özel bakım.",
+    "groomingText": "Pomeranianların kendine özgü tüy yapısı, bilinçli ve düzenli bakım gerektirir. SULTAN POM’da yalnızca Pomeranian ırkına yönelik profesyonel grooming hizmeti sunuyoruz. Her köpeğin tüy yapısını, görünümünü ve bireysel ihtiyaçlarını dikkate alarak özenli bir bakım yaklaşımı benimsiyoruz.",
+    "groomingButton": "GROOMING HİZMETLERİMİZ",
+
+    "dogsLabel": "KÖPEKLERİMİZ",
+    "dogsTitle": "SULTAN POM ailesiyle tanışın.",
+    "dogsText": "Her köpeğin kendine özgü karakteri, güzelliği ve hikâyesi var. Köpeklerimizi daha yakından tanıyın ve bireysel profillerini keşfedin.",
+    "dogsButton": "KÖPEKLERİMİZİ KEŞFEDİN",
+
+    "awardsLabel": "ÖDÜLLER VE SERTİFİKALAR",
+    "awardsTitle": "Deneyimimizin ve başarılarımızın izleri.",
+    "awardsText": "Profesyonel çalışma hayatımız boyunca katıldığımız yarışmalarda elde ettiğimiz başarıları, profesyonel sertifikalarımızı ve sergi unvanlarımızı keşfedin.",
+    "awardsButton": "ÖDÜLLERİ GÖRÜNTÜLEYİN",
+
+    "closingText": "Sevgiyle büyür, özenle parlar."
+  },
+
+
   "contact": {
     "eyebrow": "SULTAN POM",
     "title": "İLETİŞİM",
@@ -30,7 +80,7 @@
     "mapNote": "SULTAN POM adresi – Antalya, Türkiye."
   },
 
-  
+
   "grooming": {
   "eyebrow": "SULTAN POM SUNAR",
   "title": "PET KUAFÖRÜ",
