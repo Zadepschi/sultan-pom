@@ -1,65 +1,5 @@
 
-import { useOutletContext } from 'react-router-dom';
-import type { LayoutContext } from '../../../app/router/AppLayout';
-
-import styles from './AboutPage.module.scss';
-
-// ========================================
-// COMING SOON PAGE
-// ========================================
-
-export const AboutPage = () => {
-  const { locale } = useOutletContext<LayoutContext>();
-
-  const translations = {
-    tr: {
-      eyebrow: 'ANTALYA · SULTAN POM DÜNYASI',
-      title: 'Çok Yakında',
-      description: 'Yeni sayfamız üzerinde çalışıyoruz. Çok yakında sizlerle olacağız.',
-      signature: 'Born to Be Royal',
-    },
-    ru: {
-      eyebrow: 'АНТАЛИЯ · МИР SULTAN POM',
-      title: 'Скоро открытие',
-      description: 'Мы работаем над обновлением этой страницы. Совсем скоро она будет готова.',
-      signature: 'Born to Be Royal',
-    },
-  };
-
-  const t = translations[locale];
-
-  return (
-    <main className={styles.comingSoon}>
-      <div className={styles.comingSoonContent}>
-        <span className={styles.eyebrow}>
-          {t.eyebrow}
-        </span>
-
-        <span className={styles.brand}>
-          SULTAN POM
-        </span>
-
-        <span className={styles.decorativeLine} />
-
-        <h1>{t.title}</h1>
-
-        <p>{t.description}</p>
-
-        <span className={styles.signature}>
-          {t.signature}
-        </span>
-      </div>
-    </main>
-  );
-};
-
-/*
-==================================================
-СТАРАЯ ВЕРСИЯ ABOUT PAGE — СОХРАНЕНА
-==================================================
-
 import { Link, useOutletContext } from 'react-router-dom';
-
 import type { LayoutContext } from '../../../app/router/AppLayout';
 
 import styles from './AboutPage.module.scss';
@@ -67,15 +7,19 @@ import styles from './AboutPage.module.scss';
 const content = {
   tr: {
     heroEyebrow: 'ANTALYA · SULTAN POM DÜNYASI',
+    ownerName: 'Olga Sultan',
+    ownerRole: 'SULTAN POM KURUCUSU',
     heroTitle: 'Profesyonel deneyim, özel bir sevgi.',
     heroIntro:
-      '20 yıllık köpeklerle çalışma deneyimimizi, 15 yıldır Pomeranian ırkına duyduğumuz özel ilgiyle birleştiriyoruz.',
+      'Ben Olga Sultan. Hayvanlara duyduğum sevgi ve yıllara dayanan deneyimimle Antalya’da SULTAN POM’u kurdum. Hayatımı Pomeranian ırkına, onların bakımına ve sağlıklı gelişimine adadım.',
+    experience:
+      '20 yıllık köpeklerle çalışma deneyimi ve Pomeranian ırkına odaklanan 15 yıl.',
     signature: 'Born to Be Royal',
 
     storyLabel: 'HİKÂYEMİZ',
     storyTitle: 'Hayvan sevgisiyle başlayan bir yolculuk.',
     storyText:
-      'Köpekler ve kediler her zaman hayatımızın bir parçası oldu. Köpeklerle profesyonel olarak çalıştığımız 20 yıllık deneyimimiz, zaman içinde Pomeranian ırkına duyduğumuz özel ilgiyle birleşti. Son 15 yıldır çalışmalarımızı Pomeranian ırkına odaklayarak sürdürüyoruz. Bugün Antalya’da SULTAN POM çatısı altında deneyimimizi, sevgimizi ve bu özel ırka duyduğumuz tutkuyu bir araya getiriyoruz.',
+      'Köpekler ve kediler her zaman hayatımın bir parçası oldu. Köpeklerle profesyonel olarak çalıştığım 20 yıllık deneyimim, zaman içinde Pomeranian ırkına duyduğum özel ilgiyle birleşti. Son 15 yıldır çalışmalarımı özellikle Pomeranian ırkına odaklayarak sürdürüyorum. Bugün Antalya’da SULTAN POM çatısı altında deneyimimi, sevgimi ve bu özel ırka duyduğum tutkuyu bir araya getiriyorum.',
 
     philosophyLabel: 'FELSEFEMİZ',
     philosophyTitle: 'Her köpek özeldir.',
@@ -117,15 +61,19 @@ const content = {
 
   ru: {
     heroEyebrow: 'АНТАЛИЯ · МИР SULTAN POM',
+    ownerName: 'Ольга Султан',
+    ownerRole: 'ОСНОВАТЕЛЬ SULTAN POM',
     heroTitle: 'Профессиональный опыт, особая любовь.',
     heroIntro:
-      'Мы объединяем 20 лет профессиональной работы с собаками и 15 лет особого внимания к породе померанский шпиц.',
+      'Меня зовут Ольга Султан. Любовь к животным и многолетний профессиональный опыт стали основой создания питомника SULTAN POM в Анталии. Особое место в моей жизни занимает порода померанский шпиц, её уход и развитие.',
+    experience:
+      '20 лет профессиональной работы с собаками и 15 лет особого внимания к породе померанский шпиц.',
     signature: 'Born to Be Royal',
 
     storyLabel: 'НАША ИСТОРИЯ',
     storyTitle: 'Путь, начавшийся с любви к животным.',
     storyText:
-      'Собаки и кошки всегда были частью нашей жизни. Двадцать лет профессиональной работы с собаками стали основой опыта, который со временем соединился с особым интересом к породе померанский шпиц. Последние 15 лет наша деятельность сосредоточена именно на померанцах. Сегодня в Анталии, под именем SULTAN POM, мы объединяем профессиональный опыт, любовь и увлечённость этой особенной породой.',
+      'Собаки и кошки всегда были частью моей жизни. Двадцать лет профессиональной работы с собаками стали основой опыта, который со временем соединился с особым интересом к породе померанский шпиц. Последние 15 лет моя деятельность сосредоточена именно на померанцах. Сегодня в Анталии, под именем SULTAN POM, я объединяю профессиональный опыт, любовь и увлечённость этой особенной породой.',
 
     philosophyLabel: 'НАША ФИЛОСОФИЯ',
     philosophyTitle: 'Каждая собака особенна.',
@@ -171,112 +119,159 @@ export const AboutPage = () => {
   const t = content[locale];
 
   return (
-    <div className={styles.about}>
-      <section className={styles.hero}>
-        <div className={styles.heroImage}>
-          <img src="/images/hero/pomeranian-hero.png" alt="Pomeranian — SULTAN POM" />
-        </div>
-        <div className={styles.heroContent}>
-          <span className={styles.eyebrow}>{t.heroEyebrow}</span>
-          <span className={styles.heroAccent}>SULTAN POM</span>
-          <h1>{t.heroTitle}</h1>
-          <p>{t.heroIntro}</p>
-          <span className={styles.heroSignature}>{t.signature}</span>
-        </div>
-      </section>
+    <main className={styles.about}>
+      {/* HERO — OWNER AND INTRODUCTION */}
+     <section className={styles.hero}>
+  <div className={styles.heroImage}>
+    <img
+      src="/images/about/about.png"
+      alt={
+        locale === 'tr'
+          ? 'SULTAN POM kurucusu Olga Sultan, Pomeranian köpeğiyle'
+          : 'Ольга Султан, основатель SULTAN POM, с померанским шпицем'
+      }
+    />
 
+    <div className={styles.imageLabel}>
+      <span>SULTAN POM</span>
+      <small>Born to Be Royal</small>
+    </div>
+  </div>
+
+  <div className={styles.heroContent}>
+    <span className={styles.eyebrow}>
+      {t.heroEyebrow}
+    </span>
+
+    <span className={styles.heroAccent}>
+      SULTAN POM
+    </span>
+
+    <span className={styles.ownerRole}>
+      {t.ownerRole}
+    </span>
+
+    <h1>{t.ownerName}</h1>
+
+    <h2>{t.heroTitle}</h2>
+
+    <p>{t.heroIntro}</p>
+
+    <p className={styles.experienceText}>
+      {t.experience}
+    </p>
+
+    <span className={styles.heroSignature}>
+      {t.signature}
+    </span>
+  </div>
+</section>
+
+      {/* OUR STORY */}
       <section className={styles.story} id="story">
         <div className={styles.storyImage}>
-          <img src="/images/home/about-pomeranian.png" alt="Pomeranian — SULTAN POM hikâyesi" loading="lazy" />
+          <img
+            src="/images/about/puppies.png"
+            alt="SULTAN POM"
+            loading="lazy"
+          />
         </div>
+
         <div className={styles.storyContent}>
-          <span className={styles.eyebrow}>{t.storyLabel}</span>
+          <span className={styles.eyebrow}>
+            {t.storyLabel}
+          </span>
+
           <h2>{t.storyTitle}</h2>
+
           <span className={styles.divider} />
+
           <p>{t.storyText}</p>
         </div>
       </section>
 
+      {/* OUR PHILOSOPHY */}
       <section className={styles.philosophy} id="philosophy">
         <div className={styles.philosophyImage}>
-          <img src="/images/dogs/dog-2.png" alt="SULTAN POM — bakım ve sevgi" loading="lazy" />
+          <img
+            src="/images/dogs/dog-2.png"
+            alt="SULTAN POM"
+            loading="lazy"
+          />
         </div>
+
         <div className={styles.sectionHeading}>
-          <span className={styles.eyebrow}>{t.philosophyLabel}</span>
+          <span className={styles.eyebrow}>
+            {t.philosophyLabel}
+          </span>
+
           <h2>{t.philosophyTitle}</h2>
+
           <span className={styles.divider} />
+
           <p>{t.philosophyText}</p>
         </div>
       </section>
 
+      {/* HOME AND GARDEN */}
       <section className={styles.facilities} id="facilities">
         <div className={styles.facilitiesContent}>
-          <span className={styles.eyebrow}>{t.facilitiesLabel}</span>
+          <span className={styles.eyebrow}>
+            {t.facilitiesLabel}
+          </span>
+
           <h2>{t.facilitiesTitle}</h2>
+
           <p>{t.facilitiesText}</p>
         </div>
+
         <div className={styles.facilitiesImage}>
-          <img src="/images/dogs/dog-3.png" alt="SULTAN POM köpekleri" loading="lazy" />
+          <img
+            src="/images/about/garden.jpeg"
+            alt="SULTAN POM köpekleri"
+            loading="lazy"
+          />
         </div>
       </section>
 
+      {/* PUPPIES */}
       <section className={styles.puppies} id="puppies">
         <div className={styles.puppiesImage}>
-          <img src="/images/home/puppies.png" alt="SULTAN POM yavruları" loading="lazy" />
+          <img
+            src="/images/about/puppies-2.png"
+            alt="SULTAN POM yavruları"
+            loading="lazy"
+          />
         </div>
+
         <div className={styles.puppiesContent}>
-          <span className={styles.eyebrow}>{t.puppiesLabel}</span>
+          <span className={styles.eyebrow}>
+            {t.puppiesLabel}
+          </span>
+
           <h2>{t.puppiesTitle}</h2>
+
           <span className={styles.divider} />
+
           <p>{t.puppiesText}</p>
-          <p className={styles.puppiesNote}>{t.puppiesNote}</p>
+
+          <p className={styles.puppiesNote}>
+            {t.puppiesNote}
+          </p>
         </div>
       </section>
 
-      <section className={styles.grooming} id="grooming">
-        <div className={styles.groomingContent}>
-          <span className={styles.eyebrow}>{t.groomingLabel}</span>
-          <h2>{t.groomingTitle}</h2>
-          <p>{t.groomingText}</p>
-          <Link to="/grooming" className={styles.button}>{t.groomingButton}</Link>
-        </div>
-        <div className={styles.groomingImage}>
-          <img src="/images/home/grooming.png" alt="Pomeranian profesyonel grooming" loading="lazy" />
-        </div>
-      </section>
 
-      <section className={styles.dogs} id="dogs">
-        <div className={styles.dogsImage}>
-          <img src="/images/dogs/dog-1.png" alt="SULTAN POM köpekleri" loading="lazy" />
-        </div>
-        <div className={styles.dogsContent}>
-          <span className={styles.eyebrow}>{t.dogsLabel}</span>
-          <h2>{t.dogsTitle}</h2>
-          <p>{t.dogsText}</p>
-          <Link to="/dogs" className={styles.button}>{t.dogsButton}</Link>
-        </div>
-      </section>
-
-      <section className={styles.awards} id="awards">
-        <div className={styles.awardsContent}>
-          <span className={styles.eyebrow}>{t.awardsLabel}</span>
-          <h2>{t.awardsTitle}</h2>
-          <p>{t.awardsText}</p>
-          <Link to="/awards" className={styles.button}>{t.awardsButton}</Link>
-        </div>
-        <div className={styles.awardsImage}>
-          <img src="/images/dogs/dog-3.png" alt="SULTAN POM" loading="lazy" />
-        </div>
-      </section>
-
+      {/* CLOSING */}
       <section className={styles.closing}>
         <span>{t.signature}</span>
+
         <div className={styles.divider} />
+
         <p>{t.closingText}</p>
+
         <strong>SULTAN POM</strong>
       </section>
-    </div>
+    </main>
   );
 };
-
-*/

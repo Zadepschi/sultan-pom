@@ -1,90 +1,634 @@
 
 @use '../../../app/styles/variables' as *;
 
-.comingSoon {
-  display: flex;
-  align-items: center;
-  justify-content: center;
+// ========================================
+// ABOUT PAGE
+// ========================================
 
+.about {
   width: 100%;
-  min-height: 100vh;
-  min-height: 100svh;
-  padding: 40px 24px;
-
+  overflow: hidden;
   background: $color-ivory;
   color: $color-espresso;
-  text-align: center;
+
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  h1,
+  h2,
+  p {
+    margin-top: 0;
+  }
+
+  h1,
+  h2 {
+    font-family: $font-heading;
+    font-weight: 400;
+  }
+
+  p {
+    color: $color-text-muted;
+    font-size: 1rem;
+    line-height: 1.9;
+  }
 }
 
-.comingSoonContent {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-
-  width: 100%;
-  max-width: 760px;
-}
+// ========================================
+// COMMON ELEMENTS
+// ========================================
 
 .eyebrow {
-  margin-bottom: 28px;
+  display: block;
+  margin-bottom: 22px;
 
-  color: $color-gold;
-  font-size: 0.7rem;
-  font-weight: 600;
-  letter-spacing: 0.25em;
-  line-height: 1.6;
+  color: $color-burgundy;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  line-height: 1.7;
   text-transform: uppercase;
 }
 
-.brand {
+.divider {
   display: block;
-
-  color: $color-burgundy;
-  font-family: $font-heading;
-  font-size: clamp(2.4rem, 8vw, 5.5rem);
-  font-weight: 500;
-  letter-spacing: 0.16em;
-  line-height: 1.2;
-}
-
-.decorativeLine {
-  display: block;
-  width: 70px;
-  height: 1px;
-  margin: 36px 0;
+  width: 65px;
+  height: 2px;
+  margin: 28px 0;
 
   background: $color-gold;
 }
 
-.comingSoonContent h1 {
-  margin: 0;
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 50px;
+  margin-top: 22px;
+  padding: 14px 25px;
+
+  border: 1px solid $color-burgundy;
+  background: $color-burgundy;
+  color: $color-white;
+
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-decoration: none;
+  text-align: center;
+
+  transition:
+    background 0.3s ease,
+    color 0.3s ease,
+    transform 0.3s ease;
+
+  &:hover {
+    transform: translateY(-3px);
+    background: transparent;
+    color: $color-burgundy;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $color-gold;
+    outline-offset: 4px;
+  }
+}
+
+// ========================================
+// HERO — OLGA SULTAN
+// ========================================
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  align-items: center;
+  gap: clamp(45px, 7vw, 100px);
+
+  width: min(100% - 100px, 1240px);
+  margin: 0 auto;
+  padding: 90px 0 100px;
+}
+
+
+.heroImage {
+  position: relative;
+  isolation: isolate;
+
+  width: 100%;
+  max-width: 620px;
+  aspect-ratio: 4 / 5;
+
+  &::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+
+    top: -24px;
+    right: -24px;
+
+    width: 100%;
+    height: 100%;
+
+    border: 1px solid rgba($color-gold, 0.65);
+    pointer-events: none;
+  }
+
+  img {
+    display: block;
+    position: relative;
+    z-index: 1;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center;
+  }
+}
+
+.imageLabel {
+  position: absolute;
+  z-index: 2;
+
+  right: -24px;
+  bottom: 35px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  min-width: 245px;
+  padding: 20px 30px;
+
+  background: $color-ivory;
+  color: $color-espresso;
+
+  span {
+    font-size: 1.15rem;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+  }
+
+  small {
+    color: $color-gold;
+    font-family: $font-accent;
+    font-size: 0.9rem;
+    letter-spacing: 0.08em;
+  }
+}
+
+.heroContent {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  max-width: 570px;
+}
+
+.heroAccent {
+  display: block;
+  margin-bottom: 12px;
+
+  color: $color-gold;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.25em;
+}
+
+.ownerRole {
+  display: block;
+  margin-bottom: 12px;
+
+  color: $color-burgundy;
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+}
+
+.heroContent h1 {
+  margin-bottom: 18px;
+
+  color: $color-burgundy;
+  font-size: clamp(2.8rem, 5vw, 4.8rem);
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+}
+
+.heroContent h2 {
+  max-width: 510px;
+  margin-bottom: 24px;
 
   color: $color-espresso;
-  font-family: $font-heading;
-  font-size: clamp(2.2rem, 5vw, 3.8rem);
-  font-weight: 400;
-  letter-spacing: -0.025em;
-  line-height: 1.2;
+  font-family: $font-accent;
+  font-size: clamp(1.5rem, 2.7vw, 2.3rem);
+  font-style: italic;
+  line-height: 1.35;
 }
 
-.comingSoonContent p {
+.heroContent > p {
   max-width: 540px;
-  margin: 22px 0 0;
-
-  color: $color-text-muted;
-  font-size: 1rem;
-  line-height: 1.8;
+  margin-bottom: 18px;
 }
 
-.signature {
+.experienceText {
+  padding-left: 18px;
+  border-left: 2px solid $color-gold;
+
+  color: $color-burgundy !important;
+  font-size: 0.9rem !important;
+  font-weight: 500;
+}
+
+.heroSignature {
   display: block;
-  margin-top: 55px;
+  margin-top: 24px;
 
   color: $color-gold;
   font-family: $font-accent;
-  font-size: clamp(1.4rem, 3vw, 2rem);
+  font-size: 1.8rem;
   font-style: italic;
-  letter-spacing: 0.06em;
+}
+
+// ========================================
+// OUR STORY
+// ========================================
+
+.story {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 85px;
+
+  padding: 100px max(50px, calc((100% - 1200px) / 2));
+
+  background: rgba($color-white, 0.5);
+}
+
+.storyImage {
+  height: 440px;
+  overflow: hidden;
+
+  border-radius: 4px;
+  box-shadow: 0 15px 40px rgba($color-espresso, 0.08);
+
+  img {
+    transition: transform 0.7s ease;
+  }
+
+  &:hover img {
+    transform: scale(1.04);
+  }
+}
+
+.storyContent {
+  max-width: 530px;
+
+  h2 {
+    margin-bottom: 0;
+
+    color: $color-burgundy;
+    font-size: clamp(2rem, 3.5vw, 3.2rem);
+    line-height: 1.25;
+  }
+}
+
+// ========================================
+// PHILOSOPHY
+// ========================================
+
+.philosophy {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 540px;
+  padding: 100px 24px;
+
+  background: $color-espresso;
+  color: $color-ivory;
+  text-align: center;
+}
+
+.philosophyImage {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+
+  &::after {
+    position: absolute;
+    inset: 0;
+    background: rgba($color-espresso, 0.78);
+    content: '';
+  }
+
+  img {
+    object-position: center 45%;
+  }
+}
+
+.sectionHeading {
+  position: relative;
+  z-index: 1;
+
+  width: 100%;
+  max-width: 760px;
+
+  .eyebrow {
+    color: $color-gold;
+  }
+
+  h2 {
+    margin-bottom: 0;
+
+    color: $color-ivory;
+    font-size: clamp(2.2rem, 4vw, 3.5rem);
+    line-height: 1.2;
+  }
+
+  .divider {
+    margin: 30px auto;
+  }
+
+  p {
+    color: rgba($color-ivory, 0.85);
+  }
+}
+
+// ========================================
+// HOME AND GARDEN
+// ========================================
+
+.facilities {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  align-items: center;
+  gap: 80px;
+
+  width: min(100% - 100px, 1200px);
+  margin: 0 auto;
+  padding: 110px 0;
+}
+
+.facilitiesContent {
+  max-width: 490px;
+
+  h2 {
+    margin-bottom: 25px;
+
+    color: $color-burgundy;
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    line-height: 1.25;
+  }
+}
+
+.facilitiesImage {
+  height: 440px;
+  overflow: hidden;
+  border-radius: 4px;
+}
+
+// ========================================
+// PUPPIES
+// ========================================
+
+.puppies {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  align-items: center;
+  gap: 85px;
+
+  padding: 100px max(50px, calc((100% - 1200px) / 2));
+
+  background: rgba($color-white, 0.5);
+}
+
+.puppiesImage {
+  height: 470px;
+  overflow: hidden;
+  border-radius: 4px;
+}
+
+.puppiesContent {
+  max-width: 530px;
+
+  h2 {
+    margin-bottom: 0;
+
+    color: $color-burgundy;
+    font-size: clamp(2rem, 3.5vw, 3.1rem);
+    line-height: 1.25;
+  }
+}
+
+.puppiesNote {
+  margin-top: 24px !important;
+  padding: 16px 20px;
+
+  border-left: 2px solid $color-gold;
+  background: rgba($color-gold, 0.08);
+
+  color: $color-burgundy !important;
+  font-family: $font-accent;
+  font-size: 1.1rem !important;
+  font-style: italic;
+}
+
+// ========================================
+// GROOMING
+// ========================================
+
+.grooming {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 85px;
+
+  width: min(100% - 100px, 1200px);
+  margin: 0 auto;
+  padding: 110px 0;
+}
+
+.groomingContent {
+  max-width: 530px;
+
+  h2 {
+    margin-bottom: 24px;
+
+    color: $color-burgundy;
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    line-height: 1.25;
+  }
+}
+
+.groomingImage {
+  height: 430px;
+  overflow: hidden;
+  border-radius: 4px;
+}
+
+// ========================================
+// OUR DOGS
+// ========================================
+
+.dogs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 85px;
+
+  padding: 100px max(50px, calc((100% - 1200px) / 2));
+
+  background: rgba($color-white, 0.5);
+}
+
+.dogsImage {
+  height: 430px;
+  overflow: hidden;
+  border-radius: 4px;
+}
+
+.dogsContent {
+  max-width: 530px;
+
+  h2 {
+    margin-bottom: 22px;
+
+    color: $color-burgundy;
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    line-height: 1.25;
+  }
+}
+
+// ========================================
+// AWARDS
+// ========================================
+
+.awards {
+  display: grid;
+  grid-template-columns: 1fr 0.9fr;
+  align-items: center;
+  gap: 85px;
+
+  width: min(100% - 100px, 1200px);
+  margin: 0 auto;
+  padding: 110px 0;
+}
+
+.awardsContent {
+  max-width: 530px;
+
+  h2 {
+    margin-bottom: 22px;
+
+    color: $color-burgundy;
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    line-height: 1.25;
+  }
+}
+
+.awardsImage {
+  height: 390px;
+  overflow: hidden;
+  border: 1px solid rgba($color-gold, 0.3);
+  border-radius: 4px;
+}
+
+// ========================================
+// CLOSING
+// ========================================
+
+.closing {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  padding: 65px 24px 75px;
+
+  background: rgba($color-gold, 0.07);
+  text-align: center;
+
+  > span {
+    color: $color-gold;
+    font-family: $font-accent;
+    font-size: clamp(1.8rem, 4vw, 2.7rem);
+    font-style: italic;
+  }
+
+  .divider {
+    margin: 25px auto;
+  }
+
+  p {
+    margin-bottom: 15px;
+    font-family: $font-accent;
+    font-style: italic;
+  }
+
+  strong {
+    color: $color-burgundy;
+    font-size: 0.8rem;
+    letter-spacing: 0.25em;
+  }
+}
+
+// ========================================
+// TABLET
+// ========================================
+
+@media (max-width: 1024px) {
+  .hero,
+  .facilities,
+  .grooming,
+  .awards {
+    width: calc(100% - 60px);
+    gap: 45px;
+  }
+
+ .heroImage {
+  width: calc(100% - 12px);
+  max-width: 420px;
+
+  &::before {
+    top: -12px;
+    right: -12px;
+  }
+}
+
+.imageLabel {
+  right: -12px;
+  bottom: 20px;
+
+  min-width: 190px;
+  padding: 15px 20px;
+
+  span {
+    font-size: 0.95rem;
+  }
+
+  small {
+    font-size: 0.8rem;
+  }
+}
+
+  .story,
+  .puppies,
+  .dogs {
+    gap: 45px;
+    padding-right: 40px;
+    padding-left: 40px;
+  }
+
+  .storyImage,
+  .facilitiesImage,
+  .puppiesImage,
+  .groomingImage,
+  .dogsImage {
+    height: 370px;
+  }
 }
 
 // ========================================
@@ -92,25 +636,299 @@
 // ========================================
 
 @media (max-width: $breakpoint-mobile) {
-  .comingSoon {
-    padding: 30px 20px;
+  .about {
+    p {
+      font-size: 0.92rem;
+      line-height: 1.8;
+    }
   }
 
   .eyebrow {
-    margin-bottom: 22px;
+    margin-bottom: 15px;
     font-size: 0.62rem;
-    letter-spacing: 0.18em;
+    letter-spacing: 0.17em;
   }
 
-  .decorativeLine {
-    margin: 28px 0;
+  .divider {
+    margin: 22px 0;
   }
 
-  .comingSoonContent p {
-    font-size: 0.9rem;
+  .button {
+    width: 100%;
+    min-height: 48px;
+    padding: 13px 18px;
+    font-size: 0.68rem;
   }
 
-  .signature {
-    margin-top: 42px;
+  // HERO
+
+  .hero {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 35px;
+
+    width: 100%;
+    padding: 35px 22px 65px;
+  }
+
+ .heroImage {
+  width: calc(100% - 12px);
+  max-width: 420px;
+
+  &::before {
+    top: -12px;
+    right: -12px;
+  }
+}
+
+.imageLabel {
+  right: -12px;
+  bottom: 20px;
+
+  min-width: 190px;
+  padding: 15px 20px;
+
+  span {
+    font-size: 0.95rem;
+  }
+
+  small {
+    font-size: 0.8rem;
+  }
+}
+
+  .heroContent {
+    width: 100%;
+    max-width: 540px;
+    margin: 0 auto;
+    align-items: center;
+    text-align: center;
+  }
+
+  .heroAccent {
+    font-size: 0.75rem;
+  }
+
+  .ownerRole {
+    font-size: 0.6rem;
+  }
+
+  .heroContent h1 {
+    margin-bottom: 14px;
+    font-size: clamp(2.6rem, 11vw, 3.8rem);
+  }
+
+  .heroContent h2 {
+    margin-bottom: 18px;
+    font-size: clamp(1.5rem, 6vw, 2rem);
+  }
+
+  .heroContent > p {
+    margin-bottom: 15px;
+  }
+
+  .experienceText {
+    padding: 12px 15px;
+    border-left: 0;
+    border-top: 2px solid $color-gold;
+    text-align: center;
+  }
+
+  .heroSignature {
+    margin-top: 12px;
+    font-size: 1.6rem;
+  }
+
+  // STORY
+
+  .story {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    padding: 65px 22px;
+  }
+
+  .storyImage {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1.15;
+  }
+
+  .storyContent {
+    max-width: 600px;
+
+    h2 {
+      font-size: 2.1rem;
+    }
+  }
+
+  // PHILOSOPHY
+
+  .philosophy {
+    min-height: 490px;
+    padding: 75px 24px;
+  }
+
+  .sectionHeading {
+    h2 {
+      font-size: 2.2rem;
+    }
+  }
+
+  // FACILITIES
+
+  .facilities {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+
+    width: 100%;
+    padding: 70px 22px;
+  }
+
+  .facilitiesContent {
+    max-width: 600px;
+
+    h2 {
+      font-size: 2.1rem;
+    }
+  }
+
+  .facilitiesImage {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1.15;
+  }
+
+  // PUPPIES
+
+  .puppies {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    padding: 65px 22px;
+  }
+
+  .puppiesImage {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1.1;
+  }
+
+  .puppiesContent {
+    h2 {
+      font-size: 2.1rem;
+    }
+  }
+
+  // GROOMING
+
+  .grooming {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+
+    width: 100%;
+    padding: 70px 22px;
+  }
+
+  .groomingContent {
+    width: 100%;
+
+    h2 {
+      font-size: 2.1rem;
+    }
+  }
+
+  .groomingImage {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1.1;
+  }
+
+  // DOGS
+
+  .dogs {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    padding: 65px 22px;
+  }
+
+  .dogsImage {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1.1;
+  }
+
+  .dogsContent {
+    h2 {
+      font-size: 2.1rem;
+    }
+  }
+
+  // AWARDS
+
+  .awards {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+
+    width: 100%;
+    padding: 70px 22px;
+  }
+
+  .awardsContent {
+    width: 100%;
+
+    h2 {
+      font-size: 2.1rem;
+    }
+  }
+
+  .awardsImage {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1.1;
+  }
+
+  // CLOSING
+
+  .closing {
+    padding: 50px 22px 60px;
+
+    > span {
+      font-size: 2rem;
+    }
+  }
+}
+
+// ========================================
+// SMALL MOBILE
+// ========================================
+
+@media (max-width: 380px) {
+  .hero {
+    padding-right: 17px;
+    padding-left: 17px;
+  }
+
+  .heroContent h1 {
+    font-size: 2.5rem;
+  }
+
+  .story,
+  .puppies,
+  .dogs {
+    padding-right: 17px;
+    padding-left: 17px;
+  }
+
+  .facilities,
+  .grooming,
+  .awards {
+    padding-right: 17px;
+    padding-left: 17px;
   }
 }
