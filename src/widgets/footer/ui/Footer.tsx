@@ -15,7 +15,6 @@ const content = {
     contact: 'BİZE ULAŞIN',
     home: 'Ana Sayfa',
     about: 'Hakkımızda',
-    dogs: 'Köpeklerimiz',
     puppies: 'Yavrularımız',
     grooming: 'Pet Kuaför',
     awards: 'Ödüller ve Belgeler',
@@ -33,7 +32,6 @@ const content = {
     contact: 'КОНТАКТЫ',
     home: 'Главная',
     about: 'О питомнике',
-    dogs: 'Наши собаки',
     puppies: 'Доступные щенки',
     grooming: 'Груминг',
     awards: 'Награды и документы',
@@ -56,7 +54,6 @@ export const Footer = ({ locale }: FooterProps) => {
   const navigation = [
     { label: t.home, href: '/' },
     { label: t.about, href: '/about' },
-    { label: t.dogs, href: '/dogs' },
     { label: t.puppies, href: '/puppies' },
     { label: t.awards, href: '/awards' },
     { label: t.grooming, href: '/grooming' },

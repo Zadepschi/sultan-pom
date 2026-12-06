@@ -16,14 +16,13 @@ export const MobileMenu = ({
 }: MobileMenuProps) => {
   const { t } = useTranslation();
 
-  const navigation = [
-    { label: t('header.navigation.about'), href: '/about' },
-    { label: t('header.navigation.dogs'), href: '/dogs' },
-    { label: t('header.navigation.puppies'), href: '/puppies' },
-    { label: t('header.navigation.awards'), href: '/awards' },
-    { label: t('header.navigation.grooming'), href: '/grooming' },
-    { label: t('header.navigation.contact'), href: '/contact' },
-  ];
+const navigation = [
+  { label: t('header.navigation.about'), href: '/about' },
+  { label: t('header.navigation.puppies'), href: '/puppies' },
+  { label: t('header.navigation.awards'), href: '/awards' },
+  { label: t('header.navigation.grooming'), href: '/grooming' },
+  { label: t('header.navigation.contact'), href: '/contact' },
+];
 
   return (
     <nav

@@ -1,0 +1,1 @@
+export { PuppiesPage } from './ui/PuppiesPage';

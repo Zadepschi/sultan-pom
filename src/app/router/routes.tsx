@@ -4,6 +4,8 @@ import { HomePage } from '../../pages/home';
 import { AboutPage } from '../../pages/about';
 import { GroomingPage } from '../../pages/grooming';
 import { ContactPage } from '../../pages/contact';
+import { PuppiesPage } from '../../pages/puppies';
+import { AwardsPage } from '../../pages/awards';
 
 import { AppLayout } from './AppLayout';
 
@@ -13,9 +15,8 @@ export const router = createBrowserRouter([
     children: [
       { path: '/', element: <HomePage /> },
       { path: '/about', element: <AboutPage /> },
-      { path: '/dogs', element: <div>Dogs page — coming soon</div> },
-      { path: '/puppies', element: <div>Puppies page — coming soon</div> },
-      { path: '/awards', element: <div>Awards page — coming soon</div> },
+      { path: '/puppies', element: <PuppiesPage /> },
+      { path: '/awards', element: <AwardsPage /> },
       { path: '/grooming', element: <GroomingPage /> },
       { path: '/contact', element: <ContactPage /> },
     ],
