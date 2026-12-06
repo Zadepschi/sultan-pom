@@ -1,5 +1,5 @@
 
-import { Link, useOutletContext } from 'react-router-dom';
+import { useOutletContext } from 'react-router-dom';
 import type { LayoutContext } from '../../../app/router/AppLayout';
 
 import styles from './AboutPage.module.scss';
