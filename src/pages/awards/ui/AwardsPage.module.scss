@@ -1,131 +1,477 @@
+
 @use '../../../app/styles/variables' as *;
 
 .page {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 75vh;
-  padding: 100px 24px;
   overflow: hidden;
   background: $color-ivory;
+  color: $color-espresso;
+  padding-bottom: 76px;
 }
 
-.content {
-  position: relative;
-  z-index: 1;
-  width: 100%;
-  max-width: 720px;
-  text-align: center;
+// HERO
+
+.hero {
+  width: min(1200px, calc(100% - 48px));
+  min-height: 330px;
+  margin: 34px auto 0;
+  display: grid;
+  grid-template-columns: .95fr 1.05fr;
+  align-items: stretch;
+  background: #E8D9C8;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.heroCopy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 48px 42px;
+
+  h1 {
+    margin: 15px 0 16px;
+    font-family: $font-accent;
+    font-size: clamp(34px, 4vw, 52px);
+    font-weight: 500;
+    line-height: 1.12;
+  }
+
+  p {
+    max-width: 490px;
+    margin: 0;
+    color: rgba($color-espresso, .82);
+    font-size: 15px;
+    line-height: 1.8;
+  }
 }
 
 .eyebrow {
-  display: block;
-  margin-bottom: 30px;
-  color: $color-gold;
-  font-size: 0.75rem;
-  letter-spacing: 0.25em;
+  color: #651F2B;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2.2px;
 }
 
-.content h1 {
-  margin: 0;
+.heroImage {
+  position: relative;
+  min-height: 330px;
+  background: #E8D9C8;
+
+  &::after {
+    position: absolute;
+    inset: 0;
+    content: '';
+    background: linear-gradient(
+      90deg,
+      rgba(#E8D9C8, .18),
+      transparent 45%
+    );
+    pointer-events: none;
+  }
+
+  img {
+    width: 100%;
+    height: 100%;
+    min-height: 330px;
+    display: block;
+    object-fit: cover;
+    object-position: center;
+  }
+}
+
+.imageLabel {
+  position: absolute;
+  right: 22px;
+  bottom: 18px;
+  z-index: 1;
   color: $color-espresso;
-  font-family: $font-accent;
-  font-size: clamp(2.8rem, 6vw, 5rem);
-  font-weight: 400;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
 }
 
-.divider {
-  display: block;
-  width: 65px;
-  height: 1px;
-  margin: 35px auto;
-  background: $color-gold;
-}
+// CATEGORIES
 
-.description {
-  max-width: 600px;
+.categoryBar {
+  width: min(1200px, calc(100% - 48px));
   margin: 0 auto;
-  color: $color-espresso;
-  font-size: 1rem;
-  line-height: 1.9;
+  padding: 22px 12px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  background: rgba(#E8D9C8, .38);
+  border-bottom: 1px solid rgba($color-mocha, .1);
 }
 
-.comingSoon {
+.category {
+  min-height: 48px;
+  padding: 0 22px;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 18px;
-  margin-top: 55px;
+  gap: 14px;
+  border-right: 1px solid rgba($color-mocha, .18);
+
+  &:last-child {
+    border-right: 0;
+  }
+
+  svg {
+    width: 31px;
+    height: 31px;
+    flex: 0 0 auto;
+    color: $color-gold;
+    stroke-width: 1.5;
+  }
+
+  span {
+    max-width: 145px;
+    font-size: 13px;
+    line-height: 1.45;
+  }
+}
+
+// SECTIONS
+
+.section {
+  width: min(1080px, calc(100% - 48px));
+  margin: 54px auto 0;
+}
+
+.sectionHeading {
+  margin-bottom: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+
+  span {
+    width: 38px;
+    height: 1px;
+    background: $color-gold;
+  }
+
+  h2 {
+    margin: 0;
+    font-family: $font-accent;
+    font-size: clamp(25px, 3vw, 34px);
+    font-weight: 500;
+    text-align: center;
+  }
+}
+
+// ACHIEVEMENTS
+
+.achievementGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.achievementCard {
+  overflow: hidden;
+  border: 1px solid rgba($color-mocha, .1);
+  border-radius: 10px;
+  background: rgba(white, .55);
+  box-shadow: 0 5px 18px rgba($color-espresso, .045);
+}
+
+.achievementImage {
+  position: relative;
+  height: 190px;
+  background: #E8D9C8;
+
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.cardNumber {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 5px 8px;
+  color: $color-ivory;
+  background: rgba($color-espresso, .72);
+  border-radius: 3px;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+.achievementCaption {
+  padding: 15px 12px 17px;
+  text-align: center;
+
+  h3 {
+    margin: 0 0 5px;
+    font-size: 14px;
+    font-weight: 600;
+  }
 
   p {
     margin: 0;
-    color: $color-gold;
-    font-size: 0.75rem;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
+    color: rgba($color-espresso, .7);
+    font-size: 12px;
   }
 }
 
-.line {
-  width: 35px;
-  height: 1px;
-  background: rgba($color-gold, 0.5);
+// DOCUMENTS
+
+.documentsSection {
+  margin-top: 64px;
 }
 
-.signature {
-  display: block;
-  margin-top: 55px;
+.documentGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.documentCard {
+  min-width: 0;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  text-decoration: none;
   color: $color-espresso;
-  font-size: 0.85rem;
-  letter-spacing: 0.3em;
-}
+  border: 1px solid rgba($color-gold, .55);
+  border-radius: 9px;
+  background: rgba(white, .55);
+  transition:
+    transform .25s ease,
+    box-shadow .25s ease,
+    border-color .25s ease;
 
-.decoration {
-  position: absolute;
-  right: -160px;
-  bottom: -200px;
-  width: 480px;
-  height: 480px;
-  border: 1px solid rgba($color-gold, 0.18);
-  border-radius: 50%;
-
-  &::before,
-  &::after {
-    position: absolute;
-    content: '';
-    border: 1px solid rgba($color-gold, 0.15);
-    border-radius: 50%;
+  &:hover {
+    transform: translateY(-4px);
+    border-color: $color-gold;
+    box-shadow: 0 10px 24px rgba($color-espresso, .09);
   }
 
-  &::before {
-    inset: 45px;
-  }
-
-  &::after {
-    inset: 90px;
+  &:focus-visible {
+    outline: 2px solid $color-gold;
+    outline-offset: 4px;
   }
 }
 
-@media (max-width: $breakpoint-mobile) {
-  .page {
-    min-height: 65vh;
-    padding: 80px 22px;
+.documentPreview {
+  width: 100%;
+  height: 230px;
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #F8F5EF;
+  overflow: hidden;
+
+  img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: contain;
+    object-position: center;
+    transition: transform .3s ease;
+  }
+}
+
+.documentCard:hover .documentPreview img {
+  transform: scale(1.025);
+}
+
+.documentText {
+  min-height: 86px;
+  padding: 17px 15px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+
+  h3 {
+    margin: 0 0 7px;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.45;
   }
 
-  .description {
-    font-size: 0.9rem;
+  p {
+    margin: 0;
+    color: rgba($color-espresso, .65);
+    font-size: 11px;
+    line-height: 1.5;
+  }
+}
+
+.documentArrow {
+  display: none;
+}
+
+.note {
+  margin: 22px 0 0;
+  color: rgba($color-espresso, .55);
+  font-size: 11px;
+  text-align: center;
+}
+
+// TABLET
+
+@media (max-width: 900px) {
+  .heroCopy {
+    padding: 36px 28px;
   }
 
-  .comingSoon {
-    gap: 10px;
+  .category {
+    padding: 0 12px;
+    gap: 9px;
 
-    p {
-      font-size: 0.65rem;
+    svg {
+      width: 27px;
+      height: 27px;
+    }
+
+    span {
+      font-size: 12px;
     }
   }
 
-  .line {
-    width: 20px;
+  .documentGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+// MOBILE
+
+@media (max-width: 600px) {
+  .page {
+    padding-bottom: 48px;
+  }
+
+  .hero {
+    width: 100%;
+    margin-top: 0;
+    grid-template-columns: 1fr;
+    border-radius: 0;
+  }
+
+  .heroCopy {
+    padding: 36px 24px 25px;
+    text-align: center;
+    align-items: center;
+
+    h1 {
+      margin: 12px 0;
+      font-size: 34px;
+    }
+
+    p {
+      font-size: 13px;
+      line-height: 1.7;
+    }
+  }
+
+  .heroImage {
+    min-height: 220px;
+
+    img {
+      min-height: 220px;
+      max-height: 250px;
+    }
+  }
+
+  .categoryBar {
+    width: 100%;
+    padding: 14px 10px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 14px;
+  }
+
+  .category {
+    min-height: 48px;
+    justify-content: flex-start;
+    padding: 0 12px;
+    border-right: 0;
+
+    &:nth-child(odd) {
+      border-right: 1px solid rgba($color-mocha, .15);
+    }
+
+    svg {
+      width: 26px;
+      height: 26px;
+    }
+
+    span {
+      font-size: 11px;
+    }
+  }
+
+  .section {
+    width: calc(100% - 36px);
+    margin-top: 42px;
+  }
+
+  .sectionHeading {
+    gap: 10px;
+    margin-bottom: 20px;
+
+    span {
+      width: 22px;
+    }
+
+    h2 {
+      font-size: 25px;
+    }
+  }
+
+  .achievementGrid {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .achievementImage {
+    height: 210px;
+  }
+
+  .achievementCaption {
+    padding: 13px 10px 15px;
+  }
+
+  .documentsSection {
+    margin-top: 48px;
+  }
+
+  .documentGrid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .documentCard {
+    width: 100%;
+  }
+
+  .documentPreview {
+    height: 220px;
+    padding: 12px;
+  }
+
+  .documentText {
+    min-height: 75px;
+    padding: 14px 12px 17px;
+
+    h3 {
+      font-size: 12px;
+    }
+
+    p {
+      font-size: 10px;
+    }
+  }
+
+  .note {
+    max-width: 300px;
+    margin: 18px auto 0;
+    line-height: 1.6;
   }
 }

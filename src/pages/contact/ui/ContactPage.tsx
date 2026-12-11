@@ -22,10 +22,10 @@ const ADDRESS =
   'Kültür Kent Sitesi, 2376 Aydınlık Sokak 3, D Blok, Daire: 2, Güzeloba Mahallesi, Antalya';
 
 const MAP_URL =
-  'https://www.google.com/maps?q=36.868005,30.828784';
+  'https://www.google.com/maps/place/SultanPom/@36.8673413,30.8291776,615m/data=!3m1!1e3!4m6!3m5!1s0x2cd89a80c60b3b19:0x4691a5bfee80e400!8m2!3d36.8679967!4d30.8287873!16s%2Fg%2F11ty76jtvb';
 
 const MAP_EMBED_URL =
-  'https://maps.google.com/maps?q=36.868005,30.828784&z=17&output=embed';
+  'https://www.google.com/maps?cid=5085027698036761600&output=embed';
 
 export const ContactPage = () => {
   const { t } = useTranslation();

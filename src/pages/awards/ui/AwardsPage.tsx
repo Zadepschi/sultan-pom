@@ -1,27 +1,100 @@
-import { useOutletContext } from 'react-router-dom';
 
+import { useOutletContext } from 'react-router-dom';
+import {
+  Award,
+  FileText,
+  ShieldCheck,
+  ChevronRight,
+  Trophy,
+} from 'lucide-react';
 import styles from './AwardsPage.module.scss';
 
 interface OutletContext {
   locale: 'ru' | 'tr';
 }
 
+const PLACEHOLDER_IMAGE = '/images/sertifikat/sertifikat.png';
+const PLACEHOLDER_IMAGE2 = '/images/sertifikat/winner.png';
+
 const content = {
   ru: {
-    eyebrow: 'SULTAN POM',
+    eyebrow: 'ДОСТИЖЕНИЯ И ДОКУМЕНТЫ',
     title: 'Награды и документы',
     description:
-      'Профессиональный опыт, выставочные достижения и документы, подтверждающие нашу деятельность. Здесь мы соберём историю участия в выставках, награды, сертификаты и другие важные достижения SULTAN POM.',
-    note: 'Раздел скоро будет доступен',
+      'Достижения наших собак и официальные документы питомника подтверждают высокий стандарт, качество и ответственное разведение.',
+    categories: [
+      'Выставочные достижения',
+      'Официальные регистрации',
+      'Племенные документы',
+      'Ветеринарные сертификаты',
+    ],
+    achievementsTitle: 'Наши достижения',
+    achievements: [
+      { title: 'Best of Breed', subtitle: 'Выставочные достижения' },
+      { title: 'Чемпионские титулы', subtitle: 'Национальные выставки' },
+      { title: 'Победы в группе', subtitle: 'Выставки и конкурсы' },
+    ],
+    documentsTitle: 'Документы и сертификаты',
+    documents: [
+      {
+        title: 'Сертификат Yeditepe Üniversitesi',
+        description: 'Свидетельство о прохождении обучения',
+        image: '/images/sertifikat/yeditepe.jpeg',
+      },
+      {
+        title: 'Сертификат UKIFED',
+        description: 'Регистрация имени производителя',
+        image: '/images/sertifikat/ukifed.jpeg',
+      },
+      {
+        title: 'Документ питомника',
+        description: 'Официальные регистрационные документы',
+        image: '/images/sertifikat/sertifika.jpeg',
+      },
+    ],
+    note: 'Нажмите на документ, чтобы открыть его в полном размере',
   },
+
   tr: {
-    eyebrow: 'SULTAN POM',
+    eyebrow: 'BAŞARILAR VE BELGELER',
     title: 'Ödüller ve Belgeler',
     description:
-      'Profesyonel deneyimimiz, sergi başarılarımız ve çalışmalarımızı belgeleyen sertifikalar. Bu bölümde SULTAN POM’un sergi katılımlarını, ödüllerini, sertifikalarını ve önemli başarılarını bir araya getireceğiz.',
-    note: 'Bu bölüm çok yakında sizlerle',
+      'Köpeklerimizin başarıları ve yetiştiriciliğimize ait resmî belgeler; yüksek standartlarımızı, kalite anlayışımızı ve sorumlu yetiştiricilik yaklaşımımızı yansıtır.',
+    categories: [
+      'Sergi başarıları',
+      'Resmî kayıtlar',
+      'Soy kütüğü belgeleri',
+      'Veteriner sertifikaları',
+    ],
+    achievementsTitle: 'Başarılarımız',
+    achievements: [
+      { title: 'Best of Breed', subtitle: 'Sergi başarıları' },
+      { title: 'Şampiyonluk unvanları', subtitle: 'Ulusal köpek yarışmaları' },
+      { title: 'Grup birincilikleri', subtitle: 'Sergiler ve yarışmalar' },
+    ],
+    documentsTitle: 'Belgeler ve Sertifikalar',
+    documents: [
+      {
+        title: 'Yeditepe Üniversitesi Sertifikası',
+        description: 'Eğitim başarı belgesi',
+        image: '/images/sertifikat/yeditepe.jpeg',
+      },
+      {
+        title: 'UKIFED Sertifikası',
+        description: 'Yetiştirici isim tescil belgesi',
+        image: '/images/sertifikat/ukifed.jpeg',
+      },
+      {
+        title: 'Yetiştirici Belgesi',
+        description: 'Resmî kayıt belgeleri',
+        image: '/images/sertifikat/sertifika.jpeg',
+      },
+    ],
+    note: 'Belgenin tamamını görüntülemek için üzerine tıklayın',
   },
 };
+
+const categoryIcons = [Trophy, Award, FileText, ShieldCheck];
 
 export const AwardsPage = () => {
   const { locale } = useOutletContext<OutletContext>();
@@ -29,25 +102,108 @@ export const AwardsPage = () => {
 
   return (
     <main className={styles.page}>
-      <section className={styles.content}>
-        <span className={styles.eyebrow}>{text.eyebrow}</span>
-
-        <h1>{text.title}</h1>
-
-        <span className={styles.divider} />
-
-        <p className={styles.description}>{text.description}</p>
-
-        <div className={styles.comingSoon}>
-          <span className={styles.line} />
-          <p>{text.note}</p>
-          <span className={styles.line} />
+      {/* Hero */}
+      <section className={styles.hero}>
+        <div className={styles.heroCopy}>
+          <span className={styles.eyebrow}>{text.eyebrow}</span>
+          <h1>{text.title}</h1>
+          <p>{text.description}</p>
         </div>
 
-        <span className={styles.signature}>SULTAN POM</span>
+        <div className={styles.heroImage}>
+          <img src={PLACEHOLDER_IMAGE2} alt="SULTAN POM" />
+          <span className={styles.imageLabel}>SULTAN POM</span>
+        </div>
       </section>
 
-      <div className={styles.decoration} aria-hidden="true" />
+      {/* Categories */}
+      <section className={styles.categoryBar} aria-label={text.eyebrow}>
+        {text.categories.map((category, index) => {
+          const Icon = categoryIcons[index];
+
+          return (
+            <div className={styles.category} key={category}>
+              <Icon aria-hidden="true" />
+              <span>{category}</span>
+            </div>
+          );
+        })}
+      </section>
+
+      {/* Achievements */}
+      <section className={styles.section}>
+        <div className={styles.sectionHeading}>
+          <span />
+          <h2>{text.achievementsTitle}</h2>
+          <span />
+        </div>
+
+        <div className={styles.achievementGrid}>
+          {text.achievements.map((item, index) => (
+            <article className={styles.achievementCard} key={item.title}>
+              <div className={styles.achievementImage}>
+                <img
+                  src={PLACEHOLDER_IMAGE}
+                  alt={item.title}
+                  loading="lazy"
+                />
+                <span className={styles.cardNumber}>
+                  0{index + 1}
+                </span>
+              </div>
+
+              <div className={styles.achievementCaption}>
+                <h3>{item.title}</h3>
+                <p>{item.subtitle}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      {/* Documents */}
+      <section
+        className={`${styles.section} ${styles.documentsSection}`}
+      >
+        <div className={styles.sectionHeading}>
+          <span />
+          <h2>{text.documentsTitle}</h2>
+          <span />
+        </div>
+
+        <div className={styles.documentGrid}>
+          {text.documents.map((item) => (
+            <a
+              className={styles.documentCard}
+              key={item.title}
+              href={item.image}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${item.title} — ${text.note}`}
+            >
+              <div className={styles.documentPreview}>
+                <img
+                  src={item.image}
+                  alt={item.title}
+                  loading="lazy"
+                />
+              </div>
+
+              <div className={styles.documentText}>
+                <h3>{item.title}</h3>
+                <p>{item.description}</p>
+              </div>
+
+              <ChevronRight
+                className={styles.documentArrow}
+                aria-hidden="true"
+              />
+            </a>
+          ))}
+        </div>
+
+        <p className={styles.note}>{text.note}</p>
+      </section>
     </main>
   );
 };
