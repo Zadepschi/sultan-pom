@@ -1,4 +1,12 @@
-import { useOutletContext } from 'react-router-dom';
+
+import { Link, useOutletContext } from 'react-router-dom';
+import {
+  Heart,
+  Award,
+  House,
+  PawPrint,
+  ArrowRight,
+} from 'lucide-react';
 
 import styles from './PuppiesPage.module.scss';
 
@@ -8,20 +16,93 @@ interface OutletContext {
 
 const content = {
   ru: {
-    eyebrow: 'SULTAN POM',
-    title: 'Наши щенки',
+    eyebrow: 'НАШИ ЩЕНКИ',
+    title: 'Доступные щенки померанского шпица',
     description:
-      'Каждый малыш SULTAN POM растёт в атмосфере любви, заботы и внимания. Мы готовим наших щенков к встрече с будущими семьями и стремимся найти для каждого из них самый лучший дом.',
-    note: 'Совсем скоро здесь появятся наши малыши',
+      'Здесь вы найдёте наших малышей, которые ищут любящую семью. Каждый щенок растёт в атмосфере заботы, внимания и любви.',
+    heroButton: 'Посмотреть щенков',
+    benefits: [
+      'Здоровье и ветеринарный контроль',
+      'Родословная и документы',
+      'Поддержка после переезда',
+      'Забота и правильное воспитание',
+    ],
+    sectionEyebrow: 'ДОСТУПНЫЕ ЩЕНКИ',
+    sectionTitle: 'Наши малыши',
+    puppies: [
+      {
+        name: 'Мальчик №1',
+        age: '2 месяца',
+        image: '/images/puppy/puppy1.jpeg',
+      },
+      {
+        name: 'Девочка №2',
+        age: '2,5 месяца',
+        image: '/images/puppy/puppy2.jpeg',
+      },
+      {
+        name: 'Мальчик №3',
+        age: '3 месяца',
+        image: '/images/puppy/puppy3.jpeg',
+      },
+      {
+        name: 'Девочка №4',
+        age: '2 месяца',
+        image: '/images/puppy/puppy1.jpeg',
+      },
+    ],
+    status: 'Скоро',
+    bannerTitle: 'Интересует щенок?',
+    bannerDescription:
+      'Свяжитесь с нами, чтобы узнать подробности, получить дополнительные фотографии и видео.',
+    bannerButton: 'Связаться с нами',
   },
+
   tr: {
-    eyebrow: 'SULTAN POM',
-    title: 'Yavrularımız',
+    eyebrow: 'YAVRULARIMIZ',
+    title: 'Satılık Pomeranian yavruları',
     description:
-      'SULTAN POM yavrularının her biri sevgi, özen ve ilgiyle büyür. Yavrularımızı yeni aileleriyle buluşmaya hazırlıyor ve her biri için en güzel yuvayı bulmayı hedefliyoruz.',
-    note: 'Çok yakında yavrularımız burada olacak',
+      'Burada sevgi dolu bir aile arayan minik dostlarımızı bulabilirsiniz. Her yavrumuz ilgi, sevgi ve özenle büyür.',
+    heroButton: 'Yavrularımızı keşfedin',
+    benefits: [
+      'Sağlık ve veteriner kontrolü',
+      'Şecere ve belgeler',
+      'Yeni yuvasına taşındıktan sonra destek',
+      'Özenli bakım ve doğru yetiştirme',
+    ],
+    sectionEyebrow: 'YAVRULARIMIZ',
+    sectionTitle: 'Minik dostlarımız',
+    puppies: [
+      {
+        name: 'Erkek Yavru №1',
+        age: '2 aylık',
+        image: '/images/puppy/puppy1.jpeg',
+      },
+      {
+        name: 'Dişi Yavru №2',
+        age: '2,5 aylık',
+        image: '/images/puppy/puppy2.jpeg',
+      },
+      {
+        name: 'Erkek Yavru №3',
+        age: '3 aylık',
+        image: '/images/puppy/puppy3.jpeg',
+      },
+      {
+        name: 'Dişi Yavru №4',
+        age: '2 aylık',
+        image: '/images/puppy/puppy1.jpeg',
+      },
+    ],
+    status: 'Yakında',
+    bannerTitle: 'Yavru mu arıyorsunuz?',
+    bannerDescription:
+      'Detaylı bilgi, ek fotoğraf ve videolar için bizimle iletişime geçin.',
+    bannerButton: 'Bizimle iletişime geçin',
   },
 };
+
+const icons = [Heart, Award, House, PawPrint];
 
 export const PuppiesPage = () => {
   const { locale } = useOutletContext<OutletContext>();
@@ -29,25 +110,117 @@ export const PuppiesPage = () => {
 
   return (
     <main className={styles.page}>
-      <section className={styles.content}>
-        <span className={styles.eyebrow}>{text.eyebrow}</span>
+      {/* Hero */}
+      <section className={styles.hero}>
+        <div className={styles.heroContent}>
+          <span className={styles.eyebrow}>
+            <span />
+            {text.eyebrow}
+            <span />
+          </span>
 
-        <h1>{text.title}</h1>
+          <h1>{text.title}</h1>
 
-        <span className={styles.divider} />
+          <p className={styles.heroDescription}>
+            {text.description}
+          </p>
 
-        <p className={styles.description}>{text.description}</p>
-
-        <div className={styles.comingSoon}>
-          <span className={styles.line} />
-          <p>{text.note}</p>
-          <span className={styles.line} />
+          <a href="#puppies" className={styles.heroButton}>
+            <PawPrint size={19} />
+            {text.heroButton}
+            <ArrowRight size={19} />
+          </a>
         </div>
 
-        <span className={styles.signature}>SULTAN POM</span>
+        <div className={styles.heroImage}>
+          <img
+            src="/images/puppy/pushistiki.png"
+            alt="Pomeranian puppies"
+          />
+        </div>
       </section>
 
-      <div className={styles.decoration} aria-hidden="true" />
+      {/* Benefits */}
+      <section className={styles.benefits}>
+        {text.benefits.map((item, index) => {
+          const Icon = icons[index];
+
+          return (
+            <div className={styles.benefit} key={item}>
+              <Icon size={32} strokeWidth={1.5} />
+              <p>{item}</p>
+            </div>
+          );
+        })}
+      </section>
+
+      {/* Puppies */}
+      <section className={styles.puppies} id="puppies">
+        <div className={styles.sectionHeading}>
+          <span className={styles.eyebrow}>
+            <span />
+            {text.sectionEyebrow}
+            <span />
+          </span>
+
+          <h2>{text.sectionTitle}</h2>
+        </div>
+
+        <div className={styles.puppyGrid}>
+          {text.puppies.map((puppy, index) => (
+            <Link
+              to={`/puppies/${index + 1}`}
+              className={styles.puppyCard}
+              key={puppy.name}
+            >
+              <div className={styles.puppyImage}>
+                <img
+                  src={puppy.image}
+                  alt={puppy.name}
+                  loading="lazy"
+                />
+              </div>
+
+              <div className={styles.puppyInfo}>
+                <div>
+                  <h3>{puppy.name}</h3>
+
+                  <p>{puppy.age}</p>
+
+                  <span className={styles.status}>
+                    {text.status}
+                  </span>
+                </div>
+
+                <span
+                  className={styles.cardArrow}
+                  aria-hidden="true"
+                >
+                  <ArrowRight size={21} />
+                </span>
+              </div>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      {/* Contact banner */}
+      <section className={styles.contactBanner}>
+        <div className={styles.bannerIcon}>
+          <PawPrint size={38} strokeWidth={1.3} />
+        </div>
+
+        <div className={styles.bannerText}>
+          <h2>{text.bannerTitle}</h2>
+
+          <p>{text.bannerDescription}</p>
+        </div>
+
+        <a href="#puppies" className={styles.bannerButton}>
+          {text.bannerButton}
+          <ArrowRight size={18} />
+        </a>
+      </section>
     </main>
   );
 };

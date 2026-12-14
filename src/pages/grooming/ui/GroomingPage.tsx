@@ -146,7 +146,7 @@ export const GroomingPage = () => {
       <section className={styles.experience}>
         <div className={styles.experienceImage}>
           <img
-            src="/images/dogs/dog-1.png"
+            src="/images/dogs/grooming.jpeg"
             alt={t('grooming.experienceImageAlt')}
             loading="lazy"
           />

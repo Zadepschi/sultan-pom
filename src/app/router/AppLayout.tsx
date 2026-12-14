@@ -20,9 +20,7 @@ export const AppLayout = () => {
         onLocaleChange={setLocale}
       />
 
-      <main>
-        <Outlet context={{ locale }} />
-      </main>
+      <Outlet context={{ locale }} />
 
       <Footer locale={locale} />
     </>

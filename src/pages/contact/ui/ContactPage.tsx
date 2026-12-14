@@ -21,9 +21,11 @@ const INSTAGRAM_URL = 'https://www.instagram.com/sultanpom/';
 const ADDRESS =
   'Kültür Kent Sitesi, 2376 Aydınlık Sokak 3, D Blok, Daire: 2, Güzeloba Mahallesi, Antalya';
 
+// Прямая ссылка на карточку SultanPom в Google Maps
 const MAP_URL =
   'https://www.google.com/maps/place/SultanPom/@36.8673413,30.8291776,615m/data=!3m1!1e3!4m6!3m5!1s0x2cd89a80c60b3b19:0x4691a5bfee80e400!8m2!3d36.8679967!4d30.8287873!16s%2Fg%2F11ty76jtvb';
 
+// Встроенная карта
 const MAP_EMBED_URL =
   'https://www.google.com/maps?cid=5085027698036761600&output=embed';
 
@@ -34,9 +36,13 @@ export const ContactPage = () => {
     <main className={styles.contactPage}>
       <section className={styles.contact}>
         <div className={styles.contactContent}>
-<div className={styles.dogWatermark} aria-hidden="true">
-  <img src="/images/contacts/booContact.png" alt="Pomeranian" />
-</div>
+
+          <div className={styles.dogWatermark} aria-hidden="true">
+            <img
+              src="/images/contacts/booContact.png"
+              alt="Pomeranian"
+            />
+          </div>
 
           <div className={styles.intro}>
             <span className={styles.eyebrow}>
@@ -57,14 +63,15 @@ export const ContactPage = () => {
           </div>
 
           <div className={styles.contactDetails}>
+
             {/* Phone */}
             <a
               href={`tel:+${PHONE_LINK}`}
               className={styles.contactCard}
             >
               <span className={styles.contactIcon}>
-  <Phone />
-</span>
+                <Phone />
+              </span>
 
               <span className={styles.contactInfo}>
                 <span className={styles.contactLabel}>
@@ -86,9 +93,9 @@ export const ContactPage = () => {
               rel="noopener noreferrer"
               className={styles.contactCard}
             >
-            <span className={styles.contactIcon}>
-  <FaWhatsapp />
-</span>
+              <span className={styles.contactIcon}>
+                <FaWhatsapp />
+              </span>
 
               <span className={styles.contactInfo}>
                 <span className={styles.contactLabel}>
@@ -111,8 +118,8 @@ export const ContactPage = () => {
               className={styles.contactCard}
             >
               <span className={styles.contactIcon}>
-  <FaInstagram />
-</span>
+                <FaInstagram />
+              </span>
 
               <span className={styles.contactInfo}>
                 <span className={styles.contactLabel}>
@@ -145,6 +152,7 @@ export const ContactPage = () => {
                 </div>
               </div>
 
+              {/* Open Google Maps business profile */}
               <a
                 href={MAP_URL}
                 target="_blank"
