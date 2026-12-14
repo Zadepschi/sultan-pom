@@ -1,8 +1,10 @@
+
 import { useState } from 'react';
 import { Outlet } from 'react-router-dom';
 
 import { Header } from '../../widgets/header';
 import { Footer } from '../../widgets/footer';
+import { ScrollToTop } from '../../shared/ui/ScrollToTop/ScrollToTop';
 
 export type Locale = 'tr' | 'ru';
 
@@ -15,6 +17,8 @@ export const AppLayout = () => {
 
   return (
     <>
+      <ScrollToTop />
+
       <Header
         locale={locale}
         onLocaleChange={setLocale}
