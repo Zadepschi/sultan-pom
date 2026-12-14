@@ -14,6 +14,8 @@ interface OutletContext {
   locale: 'ru' | 'tr';
 }
 
+type PuppyStatus = 'available' | 'reserved' | 'sold';
+
 const content = {
   ru: {
     eyebrow: 'НАШИ ЩЕНКИ',
@@ -29,29 +31,37 @@ const content = {
     ],
     sectionEyebrow: 'ДОСТУПНЫЕ ЩЕНКИ',
     sectionTitle: 'Наши малыши',
+    statuses: {
+      available: 'Доступен',
+      reserved: 'Зарезервирован',
+      sold: 'Продан',
+    },
     puppies: [
       {
         name: 'Мальчик №1',
         age: '2 месяца',
         image: '/images/puppy/puppy1.jpeg',
+        status: 'available' as PuppyStatus,
       },
       {
         name: 'Девочка №2',
         age: '2,5 месяца',
         image: '/images/puppy/puppy2.jpeg',
+        status: 'reserved' as PuppyStatus,
       },
       {
         name: 'Мальчик №3',
         age: '3 месяца',
         image: '/images/puppy/puppy3.jpeg',
+        status: 'sold' as PuppyStatus,
       },
       {
         name: 'Девочка №4',
         age: '2 месяца',
         image: '/images/puppy/puppy1.jpeg',
+        status: 'available' as PuppyStatus,
       },
     ],
-    status: 'Скоро',
     bannerTitle: 'Интересует щенок?',
     bannerDescription:
       'Свяжитесь с нами, чтобы узнать подробности, получить дополнительные фотографии и видео.',
@@ -72,29 +82,37 @@ const content = {
     ],
     sectionEyebrow: 'YAVRULARIMIZ',
     sectionTitle: 'Minik dostlarımız',
+    statuses: {
+      available: 'Satılık',
+      reserved: 'Rezerve Edildi',
+      sold: 'Satıldı',
+    },
     puppies: [
       {
         name: 'Erkek Yavru №1',
         age: '2 aylık',
         image: '/images/puppy/puppy1.jpeg',
+        status: 'available' as PuppyStatus,
       },
       {
         name: 'Dişi Yavru №2',
         age: '2,5 aylık',
         image: '/images/puppy/puppy2.jpeg',
+        status: 'reserved' as PuppyStatus,
       },
       {
         name: 'Erkek Yavru №3',
         age: '3 aylık',
         image: '/images/puppy/puppy3.jpeg',
+        status: 'sold' as PuppyStatus,
       },
       {
         name: 'Dişi Yavru №4',
         age: '2 aylık',
         image: '/images/puppy/puppy1.jpeg',
+        status: 'available' as PuppyStatus,
       },
     ],
-    status: 'Yakında',
     bannerTitle: 'Yavru mu arıyorsunuz?',
     bannerDescription:
       'Detaylı bilgi, ek fotoğraf ve videolar için bizimle iletişime geçin.',
@@ -187,8 +205,10 @@ export const PuppiesPage = () => {
 
                   <p>{puppy.age}</p>
 
-                  <span className={styles.status}>
-                    {text.status}
+                  <span
+                    className={`${styles.status} ${styles[puppy.status]}`}
+                  >
+                    {text.statuses[puppy.status]}
                   </span>
                 </div>
 
@@ -212,7 +232,6 @@ export const PuppiesPage = () => {
 
         <div className={styles.bannerText}>
           <h2>{text.bannerTitle}</h2>
-
           <p>{text.bannerDescription}</p>
         </div>
 

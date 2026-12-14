@@ -468,3 +468,24 @@
   text-decoration: none;
   cursor: pointer;
 }
+
+
+.status {
+  &.available {
+    // Доступен — зелёный
+    background: #e8f5e9;
+    color: #2e7d32;
+  }
+
+  &.reserved {
+    // Зарезервирован — оранжевый
+    background: #fff3e0;
+    color: #e68a00;
+  }
+
+  &.sold {
+    // Продан — серый
+    background: #eeeeee;
+    color: #757575;
+  }
+}
